@@ -8,7 +8,7 @@ Although a single volume is used as input, extensions are possible that would en
 A comprehensive listing of the program's usage may be obtained by passing `-h` or `--help`.
 
 ## Example 1
-This example uses the volume ([`pao_vol_with_kwire.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/volumetric_modeling_screws_kwire/pao_vol_with_kwire.nii.gz)) created during [[example 1 of the screw and K-wire volumetric modeling|Walkthrough:-Volumetric-Modeling-of-Screws-and-Wires-for-PAO#example-1]] for periacetabular osteotomy (PAO).
+This example uses the volume ([`pao_vol_with_kwire.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/volumetric_modeling_screws_kwire/pao_vol_with_kwire.nii.gz)) created during [[example 1 of the screw and K-wire volumetric modeling|Walkthrough:-Volumetric-Modeling-of-Screws-and-Wires-for-PAO#example-1]] for periacetabular osteotomy (PAO).
 
 ### Default Parameters
 Run the following command to create five three-view collections using the default parameters:
@@ -16,7 +16,7 @@ Run the following command to create five three-view collections using the defaul
 xreg-pao-create-synth-fluoro -v pao_vol_with_kwire.nii.gz pelvis_app_lands.fcsv left 5 example1_1_pd example1_1_pose
 ```
 
-The fourth collection, [`example1_1_pd_003.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/simulated_fluoroscopy/example1_1_pd_003.h5), may be viewed using the [`xreg-remap-tile-proj-data`](../tree/master/apps/image_io/remap_and_tile_proj_data) tool with the following command:
+The fourth collection, [`example1_1_pd_003.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/simulated_fluoroscopy/example1_1_pd_003.h5), may be viewed using the [`xreg-remap-tile-proj-data`](../tree/master/apps/image_io/remap_and_tile_proj_data) tool with the following command:
 ```
 xreg-remap-tile-proj-data example1_1_pd_003.h5 example1_1_pd_003.png -d 0.25 -b 1
 ```
@@ -52,7 +52,7 @@ In order to include a rendering of the volume with respect to the C-arm geometri
 ```
 xreg-create-mesh -i --lower 300 pao_vol_with_kwire.nii.gz pao_w_kwire_mesh.h5
 ```
-The surface, [`pao_w_kwire_mesh.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/simulated_fluoroscopy/pao_w_kwire_mesh.h5), and corresponding pose, [`example1_1_pose_003.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/simulated_fluoroscopy/example1_1_pose_003.h5), are then passed to the scene visualizer:
+The surface, [`pao_w_kwire_mesh.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/simulated_fluoroscopy/pao_w_kwire_mesh.h5), and corresponding pose, [`example1_1_pose_003.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/simulated_fluoroscopy/example1_1_pose_003.h5), are then passed to the scene visualizer:
 ```
 xreg-draw-xray-scene -i example1_1_pd_003.h5 pao_w_kwire_mesh.h5 example1_1_pose_003.h5
 ```
@@ -67,7 +67,7 @@ The following command demonstrates how larger orbital rotations may be sampled:
 xreg-pao-create-synth-fluoro -v pao_vol_with_kwire.nii.gz pelvis_app_lands.fcsv left 5 example1_2_pd example1_2_pose --mean-orbit-rot-1 -30 --mean-orbit-rot-2 35
 ```
 
-The larger rotations of the C-arm along its orbit may be verified using the X-ray scene visualizer (using the fourth collection, [`example1_2_pd_003.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/simulated_fluoroscopy/example1_2_pd_003.h5) and [`example1_2_pose_003.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/simulated_fluoroscopy/example1_2_pose_003.h5)):
+The larger rotations of the C-arm along its orbit may be verified using the X-ray scene visualizer (using the fourth collection, [`example1_2_pd_003.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/simulated_fluoroscopy/example1_2_pd_003.h5) and [`example1_2_pose_003.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/simulated_fluoroscopy/example1_2_pose_003.h5)):
 ```
 xreg-draw-xray-scene -i example1_2_pd_003.h5 pao_w_kwire_mesh.h5 example1_2_pose_003.h5
 ```
@@ -89,7 +89,7 @@ The following command illustrates how to lower the photon count and increase the
 xreg-pao-create-synth-fluoro -v pao_vol_with_kwire.nii.gz pelvis_app_lands.fcsv left 5 example1_3_pd example1_3_pose --num-photons 100
 ```
 
-The noise may be verified by inspecting the images from the first collection, [`example1_3_pd_000.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/simulated_fluoroscopy/example1_3_pd_000.h5):
+The noise may be verified by inspecting the images from the first collection, [`example1_3_pd_000.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/simulated_fluoroscopy/example1_3_pd_000.h5):
 ```
 xreg-remap-tile-proj-data example1_3_pd_000.h5 example1_3_pd_000.png -d 0.25 -b 1
 ```
@@ -108,7 +108,7 @@ The following command creates 1 collection of simulated fluoroscopy focused on t
 xreg-pao-create-synth-fluoro -v Pelvic-Ref-007_00.nii.gz Pelvic-Ref-007_00_app_lands.fcsv right 1 example2_pd example2_pose
 ```
 
-The appearance of the projection data, [`example2_pd_000.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/simulated_fluoroscopy/example2_pd_000.h5), may be inspected using the remap tool:
+The appearance of the projection data, [`example2_pd_000.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/simulated_fluoroscopy/example2_pd_000.h5), may be inspected using the remap tool:
 ```
 xreg-remap-tile-proj-data example2_pd_000.h5 example2_pd_000.png -d 0.25 -b 1
 ```

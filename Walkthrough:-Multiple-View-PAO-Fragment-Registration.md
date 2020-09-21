@@ -32,7 +32,7 @@ A comprehensive listing of the program's usage may be obtained by passing `-h` o
 ## Example: Multiple-View Pelvis, Femur, Fragment Registration
 This example will leverage the existing data from the [[single-view pelvis registration example|Walkthrough:-Single-View-Pelvis-Registration]], with the exception that all three views of the projection data will be used and a 3D segmentation of a PAO fragment plan will be used instead of the intact pelvis.
 
-The projection data with annotated landmarks in the first view, [`example1_1_pd_003.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/single_view_pelvis_regi/example1_1_pd_003.h5), should be reused from the [[single-view pelvis registration example|Walkthrough:-Single-View-Pelvis-Registration]] and the PAO fragment plan, [`pao_cuts_seg.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/pao_planning/pao_cuts_seg.nii.gz), is reused from example 1 of the [[PAO planning section|Walkthrough:-PAO-Planning#example-1]].
+The projection data with annotated landmarks in the first view, [`example1_1_pd_003.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/single_view_pelvis_regi/example1_1_pd_003.h5), should be reused from the [[single-view pelvis registration example|Walkthrough:-Single-View-Pelvis-Registration]] and the PAO fragment plan, [`pao_cuts_seg.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/pao_planning/pao_cuts_seg.nii.gz), is reused from example 1 of the [[PAO planning section|Walkthrough:-PAO-Planning#example-1]].
 
 The registration is performed by executing the following command:
 ```

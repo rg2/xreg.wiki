@@ -18,7 +18,7 @@ A comprehensive listing of the program's usage may be obtained by passing `-h` o
 
 ## Example 1
 This example demonstrates the creation of a single instance of PAO cuts using manually identified landmarks.
-The [`pelvis.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/volume_cropping/pelvis.nii.gz) volume created in the [[volume cropping example|Walkthrough:-Volume-Cropping]] and the [`pelvis_seg.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/bone_segmentation/pelvis_seg.nii.gz) segmentation created in the [[bone segmentation example|Walkthrough:-Bone-Segmentation]] will be reused in this example.
+The [`pelvis.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/volume_cropping/pelvis.nii.gz) volume created in the [[volume cropping example|Walkthrough:-Volume-Cropping]] and the [`pelvis_seg.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/bone_segmentation/pelvis_seg.nii.gz) segmentation created in the [[bone segmentation example|Walkthrough:-Bone-Segmentation]] will be reused in this example.
 A volume rendering of `pelvis.nii.gz` in 3D Slicer will be used to annotate landmarks and save them to FCSV files.
 
 The following two screenshots show examples of annotated APP landmarks.
@@ -40,7 +40,7 @@ The following command will create a PAO fragment on the left side of the subject
 xreg-pao-create-frag pelvis_seg.nii.gz pelvis_app_lands.fcsv pao_cut_lands.fcsv left - pao_cuts_seg.nii.gz pao_cut_defs.h5
 ```
 
-The segmentation, updated to account for the fragment and cuts, is saved in [`pao_cuts_seg.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/pao_planning/pao_cuts_seg.nii.gz) and the definition of the cutting planes is saved into [`pao_cut_defs.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/pao_planning/pao_cut_defs.h5).
+The segmentation, updated to account for the fragment and cuts, is saved in [`pao_cuts_seg.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/pao_planning/pao_cuts_seg.nii.gz) and the definition of the cutting planes is saved into [`pao_cut_defs.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/pao_planning/pao_cut_defs.h5).
 
 The fragment may be visualized in 3D by either loading the segmentation into 3D Slicer or by using the [`xreg-pao-draw-bones`](../tree/master/apps/hip_surgery/pao/draw_bones) tool with the following command:
 ```

@@ -6,7 +6,7 @@ A KD-Tree of the surface is constructed in order to efficiently perform closest-
 
 ## Example
 This example will simulate the case of an intraoperative registration of the pelvis by digitizing points on the pelvis surface with a tracked tool.
-The[`pelvis.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/volume_cropping/pelvis.nii.gz) volume created in the [[volume cropping example|Walkthrough:-Volume-Cropping]] and the [`pelvis_sur.ply`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/mesh_creation/pelvis_sur.ply) mesh created in the [[mesh creation example|Walkthrough:-Mesh-Creation]] will be reused in this example.
+The[`pelvis.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/volume_cropping/pelvis.nii.gz) volume created in the [[volume cropping example|Walkthrough:-Volume-Cropping]] and the [`pelvis_sur.ply`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/mesh_creation/pelvis_sur.ply) mesh created in the [[mesh creation example|Walkthrough:-Mesh-Creation]] will be reused in this example.
 
 First, load the pelvis volume into 3D Slicer and launch a volume rendering with a threshold displaying the bone surface.
 Next, use the fiducials module (point picker) to identify the following bilateral landmarks:
@@ -52,7 +52,7 @@ We are now ready to run the ICP registration:
 ```
 xreg-sur-regi pelvis_sur.ply pelvis_intraop_point_cloud.fcsv pelvis_regi.h5 --mesh-lands pelvis_preop_lands.fcsv --pts-lands pelvis_intraop_lands.fcsv
 ```
-The output registration transform will be saved as [`pelvis_regi.h5`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/point_cloud_to_surface_regi/pelvis_regi.h5).
+The output registration transform will be saved as [`pelvis_regi.h5`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/point_cloud_to_surface_regi/pelvis_regi.h5).
 Passing the verbose flag (`-v`) will enable printing of some other diagnostic information of the method, of which an example snippet is listed below:
 ```
 reading mesh from disk...

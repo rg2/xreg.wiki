@@ -2,12 +2,12 @@
 The following examples demonstrate how to use the [`xreg-create-mesh`](../tree/master/apps/mesh/create_mesh) program to create surface meshes of anatomy from an input volume, which may either be a label map or an image of intensities.
 
 # Example 1
-This example uses the [`pelvis.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/volume_cropping/pelvis.nii.gz) volume created as part of the [[volume cropping example|Walkthrough:-Volume-Cropping]].
+This example uses the [`pelvis.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/volume_cropping/pelvis.nii.gz) volume created as part of the [[volume cropping example|Walkthrough:-Volume-Cropping]].
 The following command will create a surface mesh of the anatomy by implicitly creating a label map corresponding to voxels with intensities greater than 150 HU:
 ```
 xreg-create-mesh -i --lower 150 pelvis.nii.gz pelvis_thresh_sur.ply
 ```
-The output mesh, [`pelvis_thresh_sur.ply`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/mesh_creation/pelvis_thresh_sur.ply), can be visualized using the [`xreg-show-mesh`](../tree/master/apps/mesh/show_mesh), with the following command:
+The output mesh, [`pelvis_thresh_sur.ply`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/mesh_creation/pelvis_thresh_sur.ply), can be visualized using the [`xreg-show-mesh`](../tree/master/apps/mesh/show_mesh), with the following command:
 ```
 xreg-show-mesh pelvis_thresh_sur.ply
 ```
@@ -18,7 +18,7 @@ A similar visualization to that below should be obtained after manually adjustin
 Note that the bowel and the femoral artery are visible due to contrast agent.
 
 # Example 2
-This example will use the label map ([`pelvis_seg.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/bone_segmentation/pelvis_seg.nii.gz)) computed as part of the [[bone segmentation example|Walkthrough:-Bone-Segmentation]].
+This example will use the label map ([`pelvis_seg.nii.gz`](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/bone_segmentation/pelvis_seg.nii.gz)) computed as part of the [[bone segmentation example|Walkthrough:-Bone-Segmentation]].
 The pelvis, sacrum, and L5 are assigned label 1, the right femur is assigned label 2, and the left femur is assigned label 3.
 Therefore, a surface mesh corresponding to the pelvis segmentation may be created with the following command:
 ```

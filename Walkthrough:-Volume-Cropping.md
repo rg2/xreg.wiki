@@ -12,12 +12,12 @@ Next, load the volume into 3D Slicer and define a region of interest around the 
 ![Slicer Sagittal ROI](walkthrough/volume_cropping/slicer_roi_sagittal.png)
 
 Save the annotation file to disk - an example is included [here](walkthrough/volume_cropping/R.acsv).
-Run the following command to create a cropped volume, named [pelvis.nii.gz](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/volume_cropping/pelvis.nii.gz):
+Run the following command to create a cropped volume, named [pelvis.nii.gz](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/volume_cropping/pelvis.nii.gz):
 ```
 xreg-crop-vol lymph.nii.gz R.acsv pelvis.nii.gz
 ```
 The cropped volume file size is about 42 MB, while the uncropped volume is about 224 MB.
-The cropping may be verified by loading [pelvis.nii.gz](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/volume_cropping/pelvis.nii.gz) into 3D Slicer and is illustrated below:
+The cropping may be verified by loading [pelvis.nii.gz](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/volume_cropping/pelvis.nii.gz) into 3D Slicer and is illustrated below:
 
 ![Slicer Axial Crop](walkthrough/volume_cropping/slicer_crop_axial.png)
 ![Slicer Coronal Crop](walkthrough/volume_cropping/slicer_crop_coronal.png)

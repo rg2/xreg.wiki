@@ -35,7 +35,7 @@ A coronal slice and volume rendering are shown below:
 ![Example 1 Coronal Slice](walkthrough/dicom_conversion/example1_slice.png)
 ![Example 1 Volume Rendering](walkthrough/dicom_conversion/example1_vol_render.png)
 
-The `lymph.nii.gz` file will be used in the next section on [[volume cropping|Walkthrough:-Volume-Cropping]] and the cropped volume ([pelvis.nii.gz](https://raw.githubusercontent.com/wiki/rg2/jhmr-v2/walkthrough/volume_cropping/pelvis.nii.gz)) will be used extensively throughout the walkthrough.
+The `lymph.nii.gz` file will be used in the next section on [[volume cropping|Walkthrough:-Volume-Cropping]] and the cropped volume ([pelvis.nii.gz](https://raw.githubusercontent.com/wiki/rg2/xreg/walkthrough/volume_cropping/pelvis.nii.gz)) will be used extensively throughout the walkthrough.
 
 ## Example 2: Resampling a CT Series with Non-Constant Slice Spacings
 This example will highlight an instance of non-uniform out-of-plane slice spacing.
