@@ -76,7 +76,7 @@ Some of these publications are listed below, along with links to any available s
       - Published in International Journal of Computer Assisted Radiology and Surgery
       - Paper: https://doi.org/10.1007/s11548-020-02162-7
       - Preprint: https://arxiv.org/abs/1911.07042
-      - Source Code: **Coming Soon**
+      - Source Code: https://github.com/rg2/Regi2D3D-IPCAI2020
   2. Pose Estimation of Periacetabular Osteotomy Fragments with Intraoperative X-Ray Navigation
       - Published in IEEE Transactions on Biomedical Engineering
       - Paper: https://doi.org/10.1109/TBME.2019.2915165
