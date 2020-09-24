@@ -6,7 +6,7 @@ Optionally, the data may also be resampled to user-specified pixel spacings.
 
 ## Example 1: Resampling A Single CT Series
 First download a DICOM series from the "Lymph Nodes" dataset available on The Cancer Imaging Archive (TCIA).
-The `curl` command (usually included with most MacOS installations) for this is:
+The `curl` command (usually included with most MacOS installations and recent Windows 10 installations) for this is:
 ```
 curl "https://services.cancerimagingarchive.net/services/v4/TCIA/query/getImage?SeriesInstanceUID=61.7.167248355135476067044532759811631626828" > ABD_LYMPH_001.zip
 ```
@@ -14,6 +14,9 @@ The corresponding `wget` command, which is typically used on most Linux installa
 ```
 wget "https://services.cancerimagingarchive.net/services/v4/TCIA/query/getImage?SeriesInstanceUID=61.7.167248355135476067044532759811631626828" -O ABD_LYMPH_001.zip
 ```
+If neither `curl` or `wget` are available, then it may be easiest to paste this URL into your browser and download the zip file.
+Note that a web browser will probably name the zip file something different, such as `bindaas-blob-download.zip`.
+
 After this zip file is downloaded, extract its contents in a new directory:
 ```
 unzip ABD_LYMPH_001.zip -d ABD_LYMPH_001
