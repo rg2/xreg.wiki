@@ -9,3 +9,8 @@ When compiling from source, it is suggested to run the install target (e.g. `mak
 Each program typically provides a command line interface for specifying input/output data and processing parameters.
 A general description of what each program does, along with a detailed description of the parameter flags and positional arguments may be obtained by passing the help flag (`--help` or `-h`).
 If you are following this walkthrough on a machine with multiple GPUs and need to select a specific device, see the following [[page|Processing-Backends]] for details on selecting processing backends and devices.
+
+## Windows Users
+Windows users may need to install the Visual Studio C++ runtime in order to run the pre-compiled Windows executables.
+The runtime may be downloaded [here](https://aka.ms/vs/16/release/VC_redist.x64.exe) or [here](https://visualstudio.microsoft.com/downloads/) (under the "Other Tools and Frameworks" section choose x64).
+
