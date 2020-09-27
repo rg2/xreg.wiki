@@ -14,3 +14,6 @@ If you are following this walkthrough on a machine with multiple GPUs and need t
 Windows users may need to install the Visual Studio C++ runtime in order to run the pre-compiled Windows executables.
 The runtime may be downloaded [here](https://aka.ms/vs/16/release/VC_redist.x64.exe) or [here](https://visualstudio.microsoft.com/downloads/) (under the "Other Tools and Frameworks" section choose x64).
 
+When running each pre-compiled binary for the first time, several "Virus & threat protection" dialogs may appear and indicate that a security scan will be conducted.
+This scan slows down the speed of each program's initial execution, but subsequent runs are much quicker.
+
