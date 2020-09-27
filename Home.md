@@ -46,7 +46,7 @@ Users that wish to use, or modify, the xReg library should also examine the appr
 Help generate this section by asking some questions via the repository [issues page](../issues), [email](mailto:grupp@jhu.edu), or [twitter](https://twitter.com/robgrupp)!
 
 1. Are there pre-compiled binaries for Windows/Mac/Linux?
-    - Not yet! Once these are available they will be posted on the repository page under [releases](../releases). Stay tuned.
+    - Yes! There are compiled versions of the binaries for Windows, MacOS 10.14, CentOS 7 and Ubuntu 16.04 (all amd64). Check the [releases page](../releases).
 2. How do I select a specific GPU (or OpenCL device) to use on a system with several GPUs (OpenCL devices) available?
     - This may be accomplished by setting the desired device ID with the `--ocl-id` flag or through the use of environment variables (e.g. `CUDA_VISIBLE_DEVICES`). See [[this page|Processing-Backends]] for further information.
 3. Is it possible to run on a system that does not have a GPU or a less-capable GPU (e.g. a server)?
