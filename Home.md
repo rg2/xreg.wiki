@@ -47,6 +47,8 @@ Help generate this section by asking some questions via the repository [issues p
 
 1. Are there pre-compiled binaries for Windows/Mac/Linux?
     - Yes! There are compiled versions of the binaries for Windows, MacOS 10.14, CentOS 7 and Ubuntu 16.04 (all amd64). Check the [releases page](../releases).
+2. When running the pre-compiled Windows binaries, I get an error message stating that "The code execution cannot proceed because VCRUNTIME140_1.dll was not found. Reinstalling the program may fix this problem.
+    - You need to install the Visual Studio C++ runtime, which is available [here](https://aka.ms/vs/16/release/VC_redist.x64.exe) or [here](https://visualstudio.microsoft.com/downloads/) (under the "Other Tools and Frameworks" section choose x64). 
 2. How do I select a specific GPU (or OpenCL device) to use on a system with several GPUs (OpenCL devices) available?
     - This may be accomplished by setting the desired device ID with the `--ocl-id` flag or through the use of environment variables (e.g. `CUDA_VISIBLE_DEVICES`). See [[this page|Processing-Backends]] for further information.
 3. Is it possible to run on a system that does not have a GPU or a less-capable GPU (e.g. a server)?
