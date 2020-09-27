@@ -1,8 +1,10 @@
-Although it is planned for compiled binaries to be available for download,
-the only current mechanism to obtain the software is to download the code and compile it.
-The main repository [readme](../blob/master/README.md) provides details on building the software.
-In order to better follow the walkthrough when compiling from source, it is suggested to run the install target (e.g. `make install` , `ninja install` , etc.) and add the executable directory to your path.
+The software may either be built from source or obtained in the form of pre-compiled binaries available from the [release section](../releases).
+Although either approach is acceptable for proceeding through the walkthrough, it is recommended to use the pre-compiled releases for those who are unfamiliar with CMake C++ build pipelines.
+For those building the software, the main repository [readme](../blob/master/README.md) provides details on building the software.
+
+It is recommended to add the directory of executables to the search path in order to better follow the walkthrough.
 This will enable the commands from the walkthrough to be mostly cut-and-pasted.
+When compiling from source, it is suggested to run the install target (e.g. `make install` , `ninja install` , etc.) and add the executable directory to your path.
 
 Each program typically provides a command line interface for specifying input/output data and processing parameters.
 A general description of what each program does, along with a detailed description of the parameter flags and positional arguments may be obtained by passing the help flag (`--help` or `-h`).
