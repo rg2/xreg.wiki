@@ -4,7 +4,7 @@ For those building the software, the main repository [readme](../blob/master/REA
 
 It is recommended to add the directory of executables to the search path in order to better follow the walkthrough.
 This will enable the commands from the walkthrough to be mostly cut-and-pasted.
-When compiling from source, it is suggested to run the install target (e.g. `make install` , `ninja install` , etc.) and add the executable directory to your path.
+When compiling from source, it is suggested to run the install target (e.g. `make install` , `ninja install` , etc.) and add the executable directory to your `PATH` variable. Windows releases include a `setup-xreg-vars.bat` file to facilitate this. Running `setup-xreg-vars.bat` in a command prompt will perform the `PATH` update and remain in effect for the remainder of that prompt's session.
 
 Each program typically provides a command line interface for specifying input/output data and processing parameters.
 A general description of what each program does, along with a detailed description of the parameter flags and positional arguments may be obtained by passing the help flag (`--help` or `-h`).
