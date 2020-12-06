@@ -1,6 +1,6 @@
 The software may either be built from source or obtained in the form of pre-compiled binaries available from the [release section](../releases).
 Although either approach is acceptable for proceeding through the walkthrough, it is recommended to use the pre-compiled releases for those who are unfamiliar with CMake C++ build pipelines.
-For those building the software, the main repository [readme](../blob/master/README.md) provides details on building the software.
+For those building the software, the main repository [readme](../blob/master/README.md) provides details on building the software and example build scripts are provided for [MacOS/Linux](../blob/master/example_build_script) and [Windows](../blob/master/example_build_script_win.cmd).
 
 It is recommended to add the directory of executables to the search path in order to better follow the walkthrough.
 This will enable the commands from the walkthrough to be mostly cut-and-pasted.
