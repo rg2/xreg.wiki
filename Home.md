@@ -74,6 +74,7 @@ xReg uses several different file formats to store data:
 # Code and Programs for Related Publications
 The xReg library and supporting executables have been used for research leading to various publications.
 Some of these publications are listed below, along with links to any available source code.
+If you have developed software or published work that leverages xReg and would like it listed here, please let us know!
   1. Automatic Annotation of Hip Anatomy in Fluoroscopy for Robust and Efficient 2D/3D Registration
       - Published in International Journal of Computer Assisted Radiology and Surgery
       - Paper: https://doi.org/10.1007/s11548-020-02162-7
