@@ -44,7 +44,7 @@ Grupp, R.B., Hegeman, R.A., Murphy, R.J., Alexander, C.P., Otake, Y., McArthur, 
 ## Patch-based image similarity for intraoperative 2D/3D pelvis registration during periacetabular osteotomy
 
 ```
-Grupp, Robert B., Mehran Armand, and Russell H. Taylor. "Patch-based image similarity for intraoperative 2D/3D pelvis registration during periacetabular osteotomy." OR 2.0 Context-Aware Operating Theaters, Computer Assisted Robotic Endoscopy, Clinical Image-Based Procedures, and Skin Image Analysis. Springer, Cham, 2018. 153-163.
+Grupp, R.B., Armand, M. and Taylor, R.H., 2018. Patch-based image similarity for intraoperative 2D/3D pelvis registration during periacetabular osteotomy. In OR 2.0 Context-Aware Operating Theaters, Computer Assisted Robotic Endoscopy, Clinical Image-Based Procedures, and Skin Image Analysis (pp. 153-163). Springer, Cham.
 ----------------------------------------------------------------------
 @incollection{grupp2018patch,
   title={Patch-based image similarity for intraoperative {2D}/{3D} pelvis registration during periacetabular osteotomy},
