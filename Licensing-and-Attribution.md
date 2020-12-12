@@ -3,7 +3,7 @@ The software is available for use under the [MIT License](../tree/master/LICENSE
 If you have found this software useful in your work, we kindly ask that you cite the most appropriate references [listed below](#references).
 
 The following outline may be helpful when determining which references to cite:
-* Pose estimation of periacetabular osteotomy fragments with intraoperative X-ray navigation
+* [Pose estimation of periacetabular osteotomy fragments with intraoperative X-ray navigation](#pose-estimation-of-periacetabular-osteotomy-fragments-with-intraoperative-x-ray-navigation)
   * Multiple-component and/or multiple-view 2D/3D registration
   * Single-view 2D/3D registration initialization using a single landmark
   * Automatic orbital search for automatic 2D/3D registration of subsequent views
