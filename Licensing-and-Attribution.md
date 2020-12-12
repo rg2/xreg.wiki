@@ -19,7 +19,7 @@ The following outline may be helpful when determining which references to cite:
 * **[Automatic annotation of hip anatomy in fluoroscopy for robust and efficient 2D/3D registration](#automatic-annotation-of-hip-anatomy-in-fluoroscopy-for-robust-and-efficient-2d3d-registration)**
   * Automatic 2D/3D registration using global search
   * Automatic 2D/3D registration using combination of intensities and 2D features (segmentations and/or landmarks)
-* Fast and automatic periacetabular osteotomy fragment pose estimation using intraoperatively implanted fiducials and single-view fluoroscopy
+* **[Fast and automatic periacetabular osteotomy fragment pose estimation using intraoperatively implanted fiducials and single-view fluoroscopy](#fast-and-automatic-periacetabular-osteotomy-fragment-pose-estimation-using-intraoperatively-implanted-fiducials-and-single-view-fluoroscopy)**
   * Reconstruction of 3D point fiducials using multiple-views and anatomical constraints
   * P3P solver using C-arm geometry information
   * Efficient pose estimation of two objects from a single view using point fiducials, image geometry-derived pruning, and anatomical constraints
