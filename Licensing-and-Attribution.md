@@ -84,7 +84,7 @@ Grupp, R., Murphy, R., Hegeman, R., Alexander, C., Unberath, M., Otake, Y., McAr
 
 ## Pelvis surface estimation from partial CT for computer-aided pelvic osteotomies
 ```
-Grupp, R., et al. "Pelvis surface estimation from partial CT for computer-aided pelvic osteotomies." Orthopaedic Proceedings. Vol. 98. No. SUPP_5. The British Editorial Society of Bone & Joint Surgery, 2016.
+Grupp, R., Otake, Y., Murphy, R., Parvizi, J., Armand, M. and Taylor, R., 2016, February. Pelvis surface estimation from partial CT for computer-aided pelvic osteotomies. In Orthopaedic Proceedings (Vol. 98, No. SUPP_5, pp. 55-55). The British Editorial Society of Bone & Joint Surgery.
 ----------------------------------------------------------------------
 @inproceedings{grupp2016pelvis,
   title={Pelvis surface estimation from partial {CT} for computer-aided pelvic osteotomies},
