@@ -87,6 +87,21 @@ Grupp, R., Murphy, R., Hegeman, R., Alexander, C., Unberath, M., Otake, Y., McAr
 }
 ```
 
+## Smooth extrapolation of unknown anatomy via statistical shape models
+```
+Grupp, R.B., Chiang, H., Otake, Y., Murphy, R.J., Gordon, C.R., Armand, M. and Taylor, R.H., 2015, March. Smooth extrapolation of unknown anatomy via statistical shape models. In Medical Imaging 2015: Image-Guided Procedures, Robotic Interventions, and Modeling (Vol. 9415, p. 941524). International Society for Optics and Photonics.
+----------------------------------------------------------------------
+@inproceedings{grupp2015smooth,
+  title={Smooth extrapolation of unknown anatomy via statistical shape models},
+  author={Grupp, Robert B and Chiang, H and Otake, Yoshito and Murphy, Ryan J and Gordon, Chad R and Armand, Mehran and Taylor, Russell H},
+  booktitle={Medical Imaging 2015: Image-Guided Procedures, Robotic Interventions, and Modeling},
+  volume={9415},
+  pages={941524},
+  year={2015},
+  organization={International Society for Optics and Photonics}
+}
+
+```
 ## Pelvis surface estimation from partial CT for computer-aided pelvic osteotomies
 ```
 Grupp, R., Otake, Y., Murphy, R., Parvizi, J., Armand, M. and Taylor, R., 2016, February. Pelvis surface estimation from partial CT for computer-aided pelvic osteotomies. In Orthopaedic Proceedings (Vol. 98, No. SUPP_5, pp. 55-55). The British Editorial Society of Bone & Joint Surgery.
@@ -100,20 +115,5 @@ Grupp, R., Otake, Y., Murphy, R., Parvizi, J., Armand, M. and Taylor, R., 2016, 
   pages={55--55},
   year={2016},
   organization={The British Editorial Society of Bone \& Joint Surgery}
-}
-```
-
-## Smooth extrapolation of unknown anatomy via statistical shape models
-```
-Grupp, R.B., Chiang, H., Otake, Y., Murphy, R.J., Gordon, C.R., Armand, M. and Taylor, R.H., 2015, March. Smooth extrapolation of unknown anatomy via statistical shape models. In Medical Imaging 2015: Image-Guided Procedures, Robotic Interventions, and Modeling (Vol. 9415, p. 941524). International Society for Optics and Photonics.
-----------------------------------------------------------------------
-@inproceedings{grupp2015smooth,
-  title={Smooth extrapolation of unknown anatomy via statistical shape models},
-  author={Grupp, Robert B and Chiang, H and Otake, Yoshito and Murphy, Ryan J and Gordon, Chad R and Armand, Mehran and Taylor, Russell H},
-  booktitle={Medical Imaging 2015: Image-Guided Procedures, Robotic Interventions, and Modeling},
-  volume={9415},
-  pages={941524},
-  year={2015},
-  organization={International Society for Optics and Photonics}
 }
 ```
