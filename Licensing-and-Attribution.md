@@ -27,7 +27,7 @@ The following outline may be helpful when determining which references to cite:
 # References
 ## Pose estimation of periacetabular osteotomy fragments with intraoperative X-ray navigation
 ```
-Grupp, Robert B., et al. "Pose estimation of periacetabular osteotomy fragments with intraoperative X-ray navigation." IEEE Transactions on Biomedical Engineering 67.2 (2019): 441-452.
+Grupp, R.B., Hegeman, R.A., Murphy, R.J., Alexander, C.P., Otake, Y., McArthur, B.A., Armand, M. and Taylor, R.H., 2020. Pose estimation of periacetabular osteotomy fragments with intraoperative X-ray navigation. IEEE Transactions on Biomedical Engineering, 67(2), pp.441-452.
 ----------------------------------------------------------------------
 @article{grupp2019pose,
   title={Pose estimation of periacetabular osteotomy fragments with intraoperative {X}-ray navigation},
