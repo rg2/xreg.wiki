@@ -100,7 +100,7 @@ Grupp, R., Otake, Y., Murphy, R., Parvizi, J., Armand, M. and Taylor, R., 2016, 
 
 ## Smooth extrapolation of unknown anatomy via statistical shape models
 ```
-Grupp, Robert B., et al. "Smooth extrapolation of unknown anatomy via statistical shape models." Medical Imaging 2015: Image-Guided Procedures, Robotic Interventions, and Modeling. Vol. 9415. International Society for Optics and Photonics, 2015.
+Grupp, R.B., Chiang, H., Otake, Y., Murphy, R.J., Gordon, C.R., Armand, M. and Taylor, R.H., 2015, March. Smooth extrapolation of unknown anatomy via statistical shape models. In Medical Imaging 2015: Image-Guided Procedures, Robotic Interventions, and Modeling (Vol. 9415, p. 941524). International Society for Optics and Photonics.
 ----------------------------------------------------------------------
 @inproceedings{grupp2015smooth,
   title={Smooth extrapolation of unknown anatomy via statistical shape models},
