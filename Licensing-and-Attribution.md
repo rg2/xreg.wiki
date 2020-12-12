@@ -23,6 +23,8 @@ The following outline may be helpful when determining which references to cite:
   * Reconstruction of 3D point fiducials using multiple-views and anatomical constraints
   * P3P solver using C-arm geometry information
   * Efficient pose estimation of two objects from a single view using point fiducials, image geometry-derived pruning, and anatomical constraints
+* **[Pelvis surface estimation from partial CT for computer-aided pelvic osteotomies](#pelvis-surface-estimation-from-partial-ct-for-computer-aided-pelvic-osteotomies)**
+* **[Smooth extrapolation of unknown anatomy via statistical shape models](#smooth-extrapolation-of-unknown-anatomy-via-statistical-shape-models)**
 
 # References
 ## Pose estimation of periacetabular osteotomy fragments with intraoperative X-ray navigation
