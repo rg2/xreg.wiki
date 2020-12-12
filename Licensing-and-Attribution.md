@@ -58,7 +58,7 @@ Grupp, Robert B., Mehran Armand, and Russell H. Taylor. "Patch-based image simil
 
 ## Automatic annotation of hip anatomy in fluoroscopy for robust and efficient 2D/3D registration
 ```
-Grupp, Robert B., et al. "Automatic annotation of hip anatomy in fluoroscopy for robust and efficient 2D/3D registration." International Journal of Computer Assisted Radiology and Surgery (2020): 1-11.
+Grupp, R.B., Unberath, M., Gao, C., Hegeman, R.A., Murphy, R.J., Alexander, C.P., Otake, Y., McArthur, B.A., Armand, M. and Taylor, R.H., 2020. Automatic annotation of hip anatomy in fluoroscopy for robust and efficient 2D/3D registration. International Journal of Computer Assisted Radiology and Surgery, pp.1-11.
 ----------------------------------------------------------------------
 @article{grupp2020automatic,
   title={Automatic annotation of hip anatomy in fluoroscopy for robust and efficient {2D}/{3D} registration},
