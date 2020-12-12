@@ -11,7 +11,7 @@ The following outline may be helpful when determining which references to cite:
   * Simulation of volumes with inserted screws and/or K-wires
   * Simulation of fluoroscopy with relocated femurs and/or osteotomy fragments, and *with* inserted screws/K-wires
   * Other general 2D/3D registration framework components
-* **[Patch-based image similarity for intraoperative 2D/3D pelvis registration during periacetabular osteotomy](#patch-based-image-similarity-for-intraoperative-2D-3D-pelvis-registration-during-periacetabular-osteotomy)**
+* **[Patch-based image similarity for intraoperative 2D/3D pelvis registration during periacetabular osteotomy](#patch-based-image-similarity-for-intraoperative-2d3d-pelvis-registration-during-periacetabular-osteotomy)**
   * Single-view 2D/3D pelvis registration
   * Patch-based Grad-NCC 2D/3D registration similarity metric
   * Simulation of volumes with relocated femurs and/or osteotomy fragments
