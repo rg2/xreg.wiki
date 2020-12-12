@@ -71,7 +71,7 @@ Grupp, R.B., Unberath, M., Gao, C., Hegeman, R.A., Murphy, R.J., Alexander, C.P.
 
 ## Fast and automatic periacetabular osteotomy fragment pose estimation using intraoperatively implanted fiducials and single-view fluoroscopy
 ```
-Grupp, Robert, et al. "Fast and automatic periacetabular osteotomy fragment pose estimation using intraoperatively implanted fiducials and single-view fluoroscopy." Physics in Medicine & Biology (2020).
+Grupp, R., Murphy, R., Hegeman, R., Alexander, C., Unberath, M., Otake, Y., McArthur, B., Armand, M. and Taylor, R.H., 2020. Fast and automatic periacetabular osteotomy fragment pose estimation using intraoperatively implanted fiducials and single-view fluoroscopy. Physics in Medicine & Biology.
 ----------------------------------------------------------------------
 @article{grupp2020fast,
   title={Fast and automatic periacetabular osteotomy fragment pose estimation using intraoperatively implanted fiducials and single-view fluoroscopy},
