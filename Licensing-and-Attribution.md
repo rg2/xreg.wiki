@@ -16,7 +16,7 @@ The following outline may be helpful when determining which references to cite:
   * Patch-based Grad-NCC 2D/3D registration similarity metric
   * Simulation of volumes with relocated femurs and/or osteotomy fragments
   * Simulation of fluoroscopy with relocated femurs and/or osteotomy fragments, but *without* inserted screws/K-wires
-* Automatic annotation of hip anatomy in fluoroscopy for robust and efficient 2D/3D registration
+* **[Automatic annotation of hip anatomy in fluoroscopy for robust and efficient 2D/3D registration](#automatic-annotation-of-hip-anatomy-in-fluoroscopy-for-robust-and-efficient-2d3d-registration)**
   * Automatic 2D/3D registration using global search
   * Automatic 2D/3D registration using combination of intensities and 2D features (segmentations and/or landmarks)
 * Fast and automatic periacetabular osteotomy fragment pose estimation using intraoperatively implanted fiducials and single-view fluoroscopy
