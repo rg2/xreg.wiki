@@ -24,3 +24,4 @@
     * [[Projection Data|Projection-Data-HDF5-File]]
   * [[Processing Backends|Processing-Backends]]
   * [[Related Publications and Code|Home#code-and-programs-for-related-publications]]
+  * [[Licensing and Attribution|Licensing-and-Attribution]]
