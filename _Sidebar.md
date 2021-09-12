@@ -19,6 +19,8 @@
         1. [[Single-View Pelvis|Walkthrough:-Single-View-Pelvis-Registration]]
         2. [[Multi-View, Multi-Object|Walkthrough:-Multiple-View-PAO-Fragment-Registration]]
     7. [[Data|Walkthrough:-Data]]
+* Other Examples
+  * [[Hip Radiograph Rigid 2D/3D Registration|Example:-TCIA-Hip-Radiograph-Rigid-Registration]]
 * Other Stuff
   * [[File Formats|Home#file-formats]]
     * [[Projection Data|Projection-Data-HDF5-File]]
