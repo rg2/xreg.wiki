@@ -1,7 +1,7 @@
 # DICOM Conversion and Resampling
 Most medical imaging scans are stored in the Digital Imaging and Communications in Medicine (DICOM) format.
 Although the DICOM format contains a great deal of metadata in addition to the image intensity data, it is often easier to perform processing tasks using simpler file formats and foregoing the complexity of the DICOM format.
-The [`xreg-convert-dicom`](../tree/master/apps/image_io/convert_resample_dicom) program provides some functionality for converting a collection of DICOM series into volume file formats, such as NIFTI (.nii, .nii.gz), MHD (.mhd,.mha), or NRRD (.nrrd).
+The [`xreg-convert-dicom-vols`](../tree/master/apps/image_io/convert_resample_dicom) program provides some functionality for converting a collection of DICOM series into volume file formats, such as NIFTI (.nii, .nii.gz), MHD (.mhd,.mha), or NRRD (.nrrd).
 Optionally, the data may also be resampled to user-specified pixel spacings.
 
 ## Example 1: Resampling A Single CT Series
@@ -25,7 +25,7 @@ Notice that this directory contains many DICOM files, where each file represents
 A 3D volume is formed by stacking all of these slices together.
 The following command will perform this stacking and keep the original in-plane pixel spacings and out-of-plane slice spacings intact:
 ```
-xreg-convert-dicom ABD_LYMPH_001 lymph.nii.gz --one
+xreg-convert-dicom-vols ABD_LYMPH_001 lymph.nii.gz --one
 ```
 The first positional argument is the directory containing the collection of DICOM files and the second positional argument is the name of the output volume file.
 The `--one` flag indicates that the input directory should only contain a single DICOM series and only one output volume file will be created.
@@ -60,7 +60,7 @@ This anatomy appears "stretched" in the inferior/superior direction as a result 
 
 Fortunately, the conversion tool here is able to handle this case with the following command:
 ```
-xreg-convert-dicom 0522c0012 head.nii.gz --one --ss 1
+xreg-convert-dicom-vols 0522c0012 head.nii.gz --one --ss 1
 ```
 Note that the volume files formats used in medical imaging all assume constant spacings, so the `--ss` is passed to resample the out-of-plane dimension to have slice spacings of 1 mm.
 After loading `head.nii.gz` into 3D Slicer, the sagittal slice view and volume rendering now show anatomy with a reasonable appearance:
@@ -99,7 +99,7 @@ mkdir example3_resampled
 ```
 The following command will convert each DICOM series into a separate volume file:
 ```
-xreg-convert-dicom example3 example3_resampled --iso 1
+xreg-convert-dicom-vols example3 example3_resampled --iso 1
 ```
 By default, each output volume file is named according to the patient ID DICOM field.
 The `example3_resampled` directory should be populated with the following three volumes:
