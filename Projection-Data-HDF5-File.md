@@ -17,7 +17,7 @@ The hierarchy used for storing projection data in HDF5 format is shown below:
     * `spacing`: Pixel spacings in mm/pixel. Stored as a 2x1 matrix of 32-bit floating point values, with the first element (e.g. x) storing the spacing between column elements and the second element (e.g. y) storing the spacing between row elements.
   * `landmarks`: Group storing landmark locations in the 2D image
     * The name of each dataset indicates the landmark name and each value is a 2D point representing the sub-pixel location of the landmark. Each 2D point is represented as a 2x1 matrix of 32-bit floating point values, with the first element (e.g. x) storing the pixel column and the second element (e.g. y) storing the pixel row. For example, a dataset named `GSN-l` will represent the left greater sciatic notch and the 2x1 matrix indicates its projected location in the 2D image.
-  * `orig-meta`: Optional group containing metadata values from the original image format, such as the DICOM fields from a CIOS fusion image.
+  * `orig-dcm-meta`: Optional group containing a subset of metadata values from the original DICOM image format. This applies only when the source image is DICOM.
   * `rot-to-pat-up`: Optional value, either `0`, `90`, `180` or `270`, that indicates the rotation necessary to get the patient oriented "up." This is most commonly set to `0` or `180` and depends which side of the operating table the C-arm is positioned. When an image is collected and the image has the patient oriented "updside down" then a manual 180 degree rotation is typically applied. (32-bit integer)
 
 # Projective Coordinate Frames
