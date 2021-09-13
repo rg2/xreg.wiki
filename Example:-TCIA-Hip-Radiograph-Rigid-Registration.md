@@ -71,25 +71,124 @@ The bluriness of the coronal slice highlights the poor resolution produced by th
 
 ### Labeling and Segmenting the 3D CT
 The `SegmentBoneFromCT` tool used as part of the walkthrough examples will not work here due to the large slice spacing.
-Therefore, we used the "Grow From Seeds" functionality provided by the 3D Slicer Segmentation module along with some manual touch-up to get the following labelings:
+Therefore, we used the "Grow From Seeds" functionality provided by the 3D Slicer Segmentation module along with the level-tracing and some manual touch-up to get the following labelings:
 ![Segmentation Axial Slice](examples/tcia_hip_radiograph_rigid_2d_3d/ct_segment_axial.png)
 ![Segmentation Coronal Slice](examples/tcia_hip_radiograph_rigid_2d_3d/ct_segment_coronal.png)
 
-Note that the intra-slice labeling is of decent quality, yet the inter-slice spacing leaves much to be desired. Despite this poor quality, we will see that a successful 2D/3D registration is still possible.
+Note that the intra-slice labeling is of decent quality, yet the inter-slice spacing leaves much to be desired.
+Despite this poor quality, we will see that a successful 2D/3D registration is still possible.
+No attention was given to segmenting the vertebrae well, as we are only concerned with hip registration.
 
 The labelmap volume is available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/tcia_hip_radiograph_rigid_2d_3d/TCGA-G2-A3VY_ct-label.nii.gz).
 
-TODO: Anatomical landmarks
+In order to maintain compatibility with the `xreg-ipcai-intraop-pelvis-femurs-regi` application that will be used later to perform the 2D/3D registrations, the following labels where used:
+  1. Left hemipelvis
+  2. Right hemiplevis
+  3. Non-sacral vertebrae,
+  4. Sacrum,
+  5. Left femur,
+  6. Right femur.
+
+Next, anatomical landmarks are annotated using 3D Slicer.
+This is the same set of landmarks described in the [[single-view pelvis|Walkthrough:-Single-View-Pelvis-Registration]] registration walkthrough example.
+
+At the very least, the following landmarks must be annotated:
+  * Left and right ASIS (`ASIS-l` and `ASIS-r`),
+  * Left and right inferior pubic symphysis (`IPS-l` and `IPS-r`) and
+  * Left and right femoral head centers (`FH-l` and `FH-r`).
+
+Besides their use for 2D/3D registration initialization, the ASIS and IPS landmarks will be used to establish the anterior pelvic plane (APP) orientation and the FH landmarks will be used as centers of rotation during the femur registrations.
+
+Examples of these annotations are shown below:
+![3D Annotations View 1](examples/tcia_hip_radiograph_rigid_2d_3d/ct_annotations_1.png)
+![3D Annotations View 2](examples/tcia_hip_radiograph_rigid_2d_3d/ct_annotations_2.png)
+![Femoral Head Annotations](examples/tcia_hip_radiograph_rigid_2d_3d/ct_annotations_3.png)
+
+(_yes, I know the segmentation looks like it's from the early 1990s_)
+
+These annotations are provided in FCSV format [here](examples/tcia_hip_radiograph_rigid_2d_3d/pelvis_3d_lands.fcsv).
+
+### Extracting the Radiograph DICOMs
+
+```
+mkdir radiograph_dcm
+cd radiograph_dcm
+unzip ../TCGA-G2-A3VY_radiographs_1.zip
+unzip ../TCGA-G2-A3VY_radiographs_2.zip
+cd ..
+```
+
+We will be using the following radiographs as part of this example:
+  * `1-965581fc3af4502514d3669380c44b7f.dcm`,
+  * `2-c73e4bdf6c7d19772d00acd2891965fa.dcm`,
+  * `1-bd7b5e6f3b5c9bbdf4ec0b5bf7a1f67b.dcm`.
 
 ### Labeling Anatomical Landmarks in the 2D Radiographs
 
-TODO
+Next, we will annotate some of the anatomical landmarks in three of the radiographs. At least four should be annotated per image.
+
+Example annotations for `1-965581fc3af4502514d3669380c44b7f.dcm`:
+![1-9655 Anotations](examples/tcia_hip_radiograph_rigid_2d_3d/1-9655_annotations.png)
+The above annotations are available in FCSV format [here](examples/tcia_hip_radiograph_rigid_2d_3d/1-9655.fcsv).
+Note that there is limited visibility of the left and right femurs in this view.
+
+Example annotations for `2-c73e4bdf6c7d19772d00acd2891965fa.dcm`:
+![2-c73e Anotations](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_annotations.png)
+The above annotations are available in FCSV format [here](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e.fcsv).
+This view has reasonable visibility of the proximal aspect of the femurs, but no visibility of the femoral shafts.
+
+Example annotations for `1-bd7b5e6f3b5c9bbdf4ec0b5bf7a1f67b.dcm`:
+![1-bd7b Anotations](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_annotations.png)
+The above annotations are available in FCSV format [here](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b.fcsv).
+This view has almost no view of the right femur and very limited visibility of the left femur and is mainly included only to demonstrate the ability to register a non-AP view.
 
 ### Converting the 2D Radiograph DICOMs to HDF5
 
-TODO
+```
+xreg-convert-dicom-radiograph radiograph_dcm/1-965581fc3af4502514d3669380c44b7f.dcm 1-9655_pd.h5 1-9655.fcsv
+```
+
+```
+xreg-convert-dicom-radiograph radiograph_dcm/2-c73e4bdf6c7d19772d00acd2891965fa.dcm 2-c73e_pd.h5 2-c73e.fcsv
+```
+
+```
+xreg-convert-dicom-radiograph radiograph_dcm/1-bd7b5e6f3b5c9bbdf4ec0b5bf7a1f67b.dcm 1-bd7b_pd.h5 1-bd7b.fcsv
+```
+
+### Perform Registrations to Each Radiograph
+
+```
+xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TCGA-G2-A3VY_ct-label.nii.gz pelvis_3d_lands.fcsv 1-9655_pd.h5 - pelvis_regi_1-9655.h5 left_femur_regi_1-9655.h5 right_femur_regi_1-9655.h5 left_femur_rel_1-9655.h5 right_femur_rel_1-9655.h5 regi_debug_1-9655.h5
+```
+
+```
+xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_1-9655.h5
+```
+
+```
+xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TCGA-G2-A3VY_ct-label.nii.gz pelvis_3d_lands.fcsv 2-c73e_pd.h5 - pelvis_regi_2-c73e.h5 left_femur_regi_2-c73e.h5 right_femur_regi_2-c73e.h5 left_femur_rel_2-c73e.h5 right_femur_rel_2-c73e.h5 regi_debug_2-c73e.h5
+```
+
+```
+xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_2-c73e.h5
+```
+
+```
+xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TCGA-G2-A3VY_ct-label.nii.gz pelvis_3d_lands.fcsv 1-bd7b_pd.h5 - pelvis_regi_1-bd7b.h5 left_femur_regi_1-bd7b.h5 right_femur_regi_1-bd7b.h5 left_femur_rel_1-bd7b.h5 right_femur_rel_1-bd7b.h5 regi_debug_1-bd7b.h5
+```
+
+```
+xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_1-bd7b.h5
+```
 
 ## Limitations
-TODO: comment on 3D resolution of the TCIA data (5 mm slice spacing).
+
+* TODO: comment on 3D resolution of the TCIA data (5 mm slice spacing).
+* TODO: clinical relevance of the radiograph data - was the patient actually standing?
 
 ## Data References
+The results shown here are in whole or part based upon data generated by the TCGA Research Network: http://cancergenome.nih.gov/.
+
+* Kirk, S., Lee, Y., Lucchesi, F. R., Aredes, N. D., Gruszauskas, N., Catto, J., … Lemmerman, J. (2016). Radiology Data from The Cancer Genome Atlas Urothelial Bladder Carcinoma [TCGA-BLCA] collection. The Cancer Imaging Archive. http://doi.org/10.7937/K9/TCIA.2016.8LNG8XDR
+* Clark K, Vendt B, Smith K, Freymann J, Kirby J, Koppel P, Moore S, Phillips S, Maffitt D, Pringle M, Tarbox L, Prior F. The Cancer Imaging Archive (TCIA): Maintaining and Operating a Public Information Repository, Journal of Digital Imaging, Volume 26, Number 6, December, 2013, pp 1045-1057. ([paper](http://link.springer.com/article/10.1007%2Fs10278-013-9622-7))

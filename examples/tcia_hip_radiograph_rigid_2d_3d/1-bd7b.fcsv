@@ -1,0 +1,7 @@
+# Markups fiducial file version = 4.10
+# CoordinateSystem = 0
+# columns = id,x,y,z,ow,ox,oy,oz,vis,sel,lock,label,desc,associatedNodeID
+vtkMRMLMarkupsFiducialNode_39,-341.911,-265.673,0.000,0.000,0.000,0.000,1.000,1,1,0,ASIS-l,,vtkMRMLScalarVolumeNode19
+vtkMRMLMarkupsFiducialNode_40,-272.354,-344.076,0.000,0.000,0.000,0.000,1.000,1,1,0,FH-l,,vtkMRMLScalarVolumeNode19
+vtkMRMLMarkupsFiducialNode_41,-107.506,-364.179,0.000,0.000,0.000,0.000,1.000,1,1,0,FH-r,,vtkMRMLScalarVolumeNode19
+vtkMRMLMarkupsFiducialNode_42,-236.972,-288.591,0.000,0.000,0.000,0.000,1.000,1,1,0,GSN-l,,vtkMRMLScalarVolumeNode19

@@ -1,0 +1,17 @@
+# Markups fiducial file version = 4.10
+# CoordinateSystem = 0
+# columns = id,x,y,z,ow,ox,oy,oz,vis,sel,lock,label,desc,associatedNodeID
+vtkMRMLMarkupsFiducialNode_0,107.854,-108.419,-292.903,0.000,0.000,0.000,1.000,1,1,0,ASIS-r,,vtkMRMLModelNode5
+vtkMRMLMarkupsFiducialNode_1,-120.959,-121.542,-295.203,0.000,0.000,0.000,1.000,1,1,0,ASIS-l,,vtkMRMLModelNode4
+vtkMRMLMarkupsFiducialNode_2,-8.125,-119.387,-380.414,0.000,0.000,0.000,1.000,1,1,0,SPS-l,,vtkMRMLModelNode4
+vtkMRMLMarkupsFiducialNode_3,-7.544,-129.278,-402.615,0.000,0.000,0.000,1.000,1,1,0,IPS-l,,vtkMRMLModelNode4
+vtkMRMLMarkupsFiducialNode_4,-0.876,-119.660,-382.846,0.000,0.000,0.000,1.000,1,1,0,SPS-r,,vtkMRMLModelNode5
+vtkMRMLMarkupsFiducialNode_5,-1.204,-130.335,-402.795,0.000,0.000,0.000,1.000,1,1,0,IPS-r,,vtkMRMLModelNode5
+vtkMRMLMarkupsFiducialNode_6,-81.495,-180.493,-365.046,0.000,0.000,0.000,1.000,1,1,0,FH-l,,vtkMRMLModelNode8
+vtkMRMLMarkupsFiducialNode_7,77.857,-172.516,-365.776,0.000,0.000,0.000,1.000,1,1,0,FH-r,,vtkMRMLModelNode9
+vtkMRMLMarkupsFiducialNode_9,-38.015,-195.218,-410.981,0.000,0.000,0.000,1.000,1,1,0,IOF-l,,vtkMRMLModelNode4
+vtkMRMLMarkupsFiducialNode_10,-23.510,-150.938,-394.424,0.000,0.000,0.000,1.000,1,1,0,MOF-l,,vtkMRMLModelNode4
+vtkMRMLMarkupsFiducialNode_12,-61.889,-209.289,-316.434,0.000,0.000,0.000,1.000,1,1,0,GSN-l,,vtkMRMLModelNode4
+vtkMRMLMarkupsFiducialNode_13,66.207,-202.518,-317.820,0.000,0.000,0.000,1.000,1,1,0,GSN-r,,vtkMRMLModelNode5
+vtkMRMLMarkupsFiducialNode_14,18.250,-145.554,-394.991,0.000,0.000,0.000,1.000,1,1,0,MOF-r,,vtkMRMLModelNode5
+vtkMRMLMarkupsFiducialNode_15,41.288,-191.492,-410.507,0.000,0.000,0.000,1.000,1,1,0,IOF-r,,vtkMRMLModelNode5

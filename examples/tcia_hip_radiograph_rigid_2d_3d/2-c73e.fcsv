@@ -1,0 +1,17 @@
+# Markups fiducial file version = 4.10
+# CoordinateSystem = 0
+# columns = id,x,y,z,ow,ox,oy,oz,vis,sel,lock,label,desc,associatedNodeID
+vtkMRMLMarkupsFiducialNode_25,-244.029,-261.423,0.000,0.000,0.000,0.000,1.000,1,1,0,GSN-l,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_26,-111.428,-260.604,0.000,0.000,0.000,0.000,1.000,1,1,0,GSN-r,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_27,-267.357,-321.993,0.000,0.000,0.000,0.000,1.000,1,1,0,FH-l,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_28,-86.054,-324.858,0.000,0.000,0.000,0.000,1.000,1,1,0,FH-r,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_29,-215.381,-376.425,0.000,0.000,0.000,0.000,1.000,1,1,0,IOF-l,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_30,-145.397,-382.155,0.000,0.000,0.000,0.000,1.000,1,1,0,IOF-r,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_31,-203.103,-369.877,0.000,0.000,0.000,0.000,1.000,1,1,0,MOF-l,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_32,-158.493,-367.421,0.000,0.000,0.000,0.000,1.000,1,1,0,MOF-r,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_33,-184.686,-349.823,0.000,0.000,0.000,0.000,1.000,1,1,0,SPS-l,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_34,-184.686,-375.607,0.000,0.000,0.000,0.000,1.000,1,1,0,IPS-l,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_35,-179.366,-351.051,0.000,0.000,0.000,0.000,1.000,1,1,0,SPS-r,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_36,-180.594,-376.016,0.000,0.000,0.000,0.000,1.000,1,1,0,IPS-r,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_37,-334.885,-214.358,0.000,0.000,0.000,0.000,1.000,1,1,0,ASIS-l,,vtkMRMLScalarVolumeNode21
+vtkMRMLMarkupsFiducialNode_38,-27.939,-213.539,0.000,0.000,0.000,0.000,1.000,1,1,0,ASIS-r,,vtkMRMLScalarVolumeNode21
