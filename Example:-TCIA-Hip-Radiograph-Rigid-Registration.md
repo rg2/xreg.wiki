@@ -188,6 +188,16 @@ xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_1-bd7b.h5
 
 ![1-bd7b Regi. Edges Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_edges.gif)![1-bd7b Regi. DRR Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_mov.gif)
 
+```
+xreg-create-mesh TCGA-G2-A3VY_ct-label.nii.gz pelvis.ply 1 2
+xreg-create-mesh TCGA-G2-A3VY_ct-label.nii.gz left_femur.ply 5
+xreg-draw-xray-scene -i 1-bd7b_pd.h5 pelvis.ply pelvis_regi_1-bd7b.h5 left_femur.ply left_femur_regi_1-bd7b.h5  --bg-color 1 1 1 --mesh-color-bone
+```
+
+![1-bd7b Regi. Scene View 1](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_regi_scene_1.png)
+
+![1-bd7b Regi. Scene View 2](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_regi_scene_2.png)
+
 ## Limitations
 
 * TODO: comment on 3D resolution of the TCIA data (5 mm slice spacing).
