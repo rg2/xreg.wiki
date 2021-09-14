@@ -188,6 +188,11 @@ The `-l` flag indicates that the 2D landmark locations should be indicated with 
 An example of the scene view is shown below:
 ![1-bd7b Projection View](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_xray_scene.png)
 
+The converted HDF5 data files are available here:
+  * [1-9655_pd.h5](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/tcia_hip_radiograph_rigid_2d_3d/1-9655_pd.h5)
+  * [2-c73e_pd.h5](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_pd.h5)
+  * [1-bd7b_pd.h5](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_pd.h5)
+
 ### Perform Registrations to Each Radiograph
 
 ```
