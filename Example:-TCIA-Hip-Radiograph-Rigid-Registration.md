@@ -166,6 +166,8 @@ xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TC
 xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_1-9655.h5
 ```
 
+![1-9655 Regi. Edges Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-9655_edges.gif)![2-c73e Regi. DRR Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-9655_mov.gif)
+
 ```
 xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TCGA-G2-A3VY_ct-label.nii.gz pelvis_3d_lands.fcsv 2-c73e_pd.h5 - pelvis_regi_2-c73e.h5 left_femur_regi_2-c73e.h5 right_femur_regi_2-c73e.h5 left_femur_rel_2-c73e.h5 right_femur_rel_2-c73e.h5 regi_debug_2-c73e.h5
 ```
@@ -174,6 +176,8 @@ xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TC
 xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_2-c73e.h5
 ```
 
+![2-c73e Regi. Edges Movie](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_edges.gif)![2-c73e Regi. DRR Movie](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_mov.gif)
+
 ```
 xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TCGA-G2-A3VY_ct-label.nii.gz pelvis_3d_lands.fcsv 1-bd7b_pd.h5 - pelvis_regi_1-bd7b.h5 left_femur_regi_1-bd7b.h5 right_femur_regi_1-bd7b.h5 left_femur_rel_1-bd7b.h5 right_femur_rel_1-bd7b.h5 regi_debug_1-bd7b.h5
 ```
@@ -181,6 +185,8 @@ xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TC
 ```
 xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_1-bd7b.h5
 ```
+
+![1-bd7b Regi. Edges Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_edges.gif)![1-bd7b Regi. DRR Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_mov.gif)
 
 ## Limitations
 
