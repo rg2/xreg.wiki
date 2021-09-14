@@ -144,31 +144,48 @@ The above annotations are available in FCSV format [here](examples/tcia_hip_radi
 This view has almost no view of the right femur and very limited visibility of the left femur and is mainly included only to demonstrate the ability to register a non-AP view.
 
 ### Converting the 2D Radiograph DICOMs to HDF5
+Next, each DICOM radiograph is converted into an HDF5 file compatible with xReg using the `xreg-convert-dicom-radiograph` tool. This tool also allows the annotated landmarks, stored as .fcsv files, to be imported into the HDF5 file representation.
 
+The following command converts `1-965581fc3af4502514d3669380c44b7f.dcm`:
 ```
 xreg-convert-dicom-radiograph radiograph_dcm/1-965581fc3af4502514d3669380c44b7f.dcm 1-9655_pd.h5 1-9655.fcsv
 ```
-
+and the `xreg-remap-tile-proj-data` command is used to verify the data by exporting to a remapped PNG with the landmark annotations indicated:
 ```
 xreg-remap-tile-proj-data -d 0.25 -o 1-9655_pd.h5 1-9655_remap.png
 ```
+The `-d 0.25` argument indicates that the projection should be downsampled 4x in each 2D dimension and the `-o` argument indicates that the landmarks should be overlaid.
+The remapped projection is shown below:
 
 ![1-9655 Projection Remap](examples/tcia_hip_radiograph_rigid_2d_3d/1-9655_remap.png)
 
+Next, `2-c73e4bdf6c7d19772d00acd2891965fa.dcm` is converted:
 ```
 xreg-convert-dicom-radiograph radiograph_dcm/2-c73e4bdf6c7d19772d00acd2891965fa.dcm 2-c73e_pd.h5 2-c73e.fcsv
 ```
 
+The projection is remapped to PNG:
 ```
 xreg-remap-tile-proj-data -d 0.25 -o 2-c73e_pd.h5 2-c73e_remap.png
 ```
 
+The remapped projection is shown below:
 ![2-c73e Projection Remap](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_remap.png)
 
+Finally, `1-bd7b5e6f3b5c9bbdf4ec0b5bf7a1f67b.dcm` is converted into HDF5:
+```
+xreg-convert-dicom-radiograph radiograph_dcm/1-bd7b5e6f3b5c9bbdf4ec0b5bf7a1f67b.dcm 1-bd7b_pd.h5 1-bd7b.fcsv
+```
+
+Instead of remapping to a PNG, the projective scene is drawn:
 ```
 xreg-draw-xray-scene -i -l --bg-color 1 1 1 1-bd7b_pd.h5
 ```
+The `-i` flag indicates that the image should be overlaid on the detector plane.
+The `-l` flag indicates that the 2D landmark locations should be indicated with green spheres at their locations on the detector.
+`--bg-color 1 1 1` indicates that the visualization background should be white, instead of the default shade of blue.
 
+An example of the scene view is shown below:
 ![1-bd7b Projection View](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_xray_scene.png)
 
 ### Perform Registrations to Each Radiograph
