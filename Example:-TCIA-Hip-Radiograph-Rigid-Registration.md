@@ -14,8 +14,9 @@ The requirements for running this example are as follows:
   * A working build of the xReg library and a subset of the applications:
     * `xreg-convert-dicom-radiograph`,
     * `xreg-regi2d3d-replay`,
-    * `xreg-draw-xray-scene` and
-    * `xreg-pao-draw-bones`.
+    * `xreg-draw-xray-scene`,
+    * `xreg-create-mesh` and
+    * `xreg-remap-tile-proj-data`.
   * A working build of the [[Regi2D3D-IPCAI2020|https://github.com/rg2/Regi2D3D-IPCAI2020]] repository, specifically the `xreg-ipcai-intraop-pelvis-femurs-regi` application,
   * 3D Slicer for labeling anatomy and annotating landmarks (example files are provided),
   * Ability to download data from TCIA (e.g. via `curl`, `wget` or web browser).
@@ -149,12 +150,26 @@ xreg-convert-dicom-radiograph radiograph_dcm/1-965581fc3af4502514d3669380c44b7f.
 ```
 
 ```
+xreg-remap-tile-proj-data -d 0.25 -o 1-9655_pd.h5 1-9655_remap.png
+```
+
+![1-9655 Projection Remap](examples/tcia_hip_radiograph_rigid_2d_3d/1-9655_remap.png)
+
+```
 xreg-convert-dicom-radiograph radiograph_dcm/2-c73e4bdf6c7d19772d00acd2891965fa.dcm 2-c73e_pd.h5 2-c73e.fcsv
 ```
 
 ```
-xreg-convert-dicom-radiograph radiograph_dcm/1-bd7b5e6f3b5c9bbdf4ec0b5bf7a1f67b.dcm 1-bd7b_pd.h5 1-bd7b.fcsv
+xreg-remap-tile-proj-data -d 0.25 -o 2-c73e_pd.h5 2-c73e_remap.png
 ```
+
+![2-c73e Projection Remap](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_remap.png)
+
+```
+xreg-draw-xray-scene -i -l --bg-color 1 1 1 1-bd7b_pd.h5
+```
+
+![1-bd7b Projection View](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_xray_scene.png)
 
 ### Perform Registrations to Each Radiograph
 
