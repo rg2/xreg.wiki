@@ -110,7 +110,7 @@ Examples of these annotations are shown below:
 These annotations are provided in FCSV format [here](examples/tcia_hip_radiograph_rigid_2d_3d/pelvis_3d_lands.fcsv).
 
 ### Extracting the Radiograph DICOMs
-
+The following commands will extract the contents of the radiograph .zip files into a common directory:
 ```
 mkdir radiograph_dcm
 cd radiograph_dcm
@@ -170,6 +170,7 @@ xreg-remap-tile-proj-data -d 0.25 -o 2-c73e_pd.h5 2-c73e_remap.png
 ```
 
 The remapped projection is shown below:
+
 ![2-c73e Projection Remap](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_remap.png)
 
 Finally, `1-bd7b5e6f3b5c9bbdf4ec0b5bf7a1f67b.dcm` is converted into HDF5:
@@ -186,6 +187,7 @@ The `-l` flag indicates that the 2D landmark locations should be indicated with 
 `--bg-color 1 1 1` indicates that the visualization background should be white, instead of the default shade of blue.
 
 An example of the scene view is shown below:
+
 ![1-bd7b Projection View](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_xray_scene.png)
 
 The converted HDF5 data files are available here:
@@ -194,42 +196,72 @@ The converted HDF5 data files are available here:
   * [1-bd7b_pd.h5](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_pd.h5)
 
 ### Perform Registrations to Each Radiograph
+The `xreg-ipcai-intraop-pelvis-femurs-regi` tool originally written for intraoperative fluoroscopic registration will be repurposed for the current example.
+The tool is part of the [[Regi2D3D-IPCAI2020|https://github.com/rg2/Regi2D3D-IPCAI2020]] repository which depends on xReg.
 
+The following command will run a registration against 1-9655.
+`--no-log-remap` indicates that no log remapping will be performed - bone is already "bright"/"white."
+The `2` positional argument indicates that "method 2," as described in the IPCAI paper, should be used to perform the registration.
+"Method 2" essentially solves the PnP problem using corresponding 2D and 3D landmarks in order to get an initial pose of the pelvis.
+This initial pose is used to initialize an intensity-based registration of the pelvis, which is followed by a series of intensity-based registrations of the femur.
+The free `-` positional argument after `1-9655_pd.h5` indicates that no 2D segmentation of the radiograph will be used to weight the intensity-based registration objective function.
 ```
 xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TCGA-G2-A3VY_ct-label.nii.gz pelvis_3d_lands.fcsv 1-9655_pd.h5 - pelvis_regi_1-9655.h5 left_femur_regi_1-9655.h5 right_femur_regi_1-9655.h5 left_femur_rel_1-9655.h5 right_femur_rel_1-9655.h5 regi_debug_1-9655.h5
 ```
 
+The below command will produce movies that replay each iteration of the registration.
+The first movie (`edges.mp4`) has the measured 2D image that is to be registered as the fixed background and the green edges are features calculated using the estimated pose of the objects which are currently undergoing optimization.
+Good alignment of the green edges and the background image most likely indicates that the estimated pose is close to the actual pose of the object(s).
+The second movie displays the DRR created using the current estimated poses of each object.
 ```
 xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_1-9655.h5
 ```
 
 ![1-9655 Regi. Edges Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-9655_edges.gif)![2-c73e Regi. DRR Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-9655_mov.gif)
 
+Using the edge overlay animation as a guide, the pelvis and right femur appear well-aligned.
+The green edges overlaid near the left lesser trochanter indicate that the left femur is not completely well-aligned.
+This is most likely caused by small field of view for the left femur.
+
+This next command will run a registration against 2-c73e, which has more visibility of the proximal femurs:
 ```
 xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TCGA-G2-A3VY_ct-label.nii.gz pelvis_3d_lands.fcsv 2-c73e_pd.h5 - pelvis_regi_2-c73e.h5 left_femur_regi_2-c73e.h5 right_femur_regi_2-c73e.h5 left_femur_rel_2-c73e.h5 right_femur_rel_2-c73e.h5 regi_debug_2-c73e.h5
 ```
 
+The replay movies are created with the following command:
 ```
 xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_2-c73e.h5
 ```
 
 ![2-c73e Regi. Edges Movie](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_edges.gif)![2-c73e Regi. DRR Movie](examples/tcia_hip_radiograph_rigid_2d_3d/2-c73e_mov.gif)
 
+We can see from the edge overlays that the pelvis and both femurs align well.
+Compared to the previous view, the additional visibility of the greater trochanters of each femur in this projection most likely contributed to the better alignment of the femurs.
+
+Next, a registration against 1-bd7b will be performed:
 ```
 xreg-ipcai-intraop-pelvis-femurs-regi --no-log-remap 2 TCGA-G2-A3VY_ct.nii.gz TCGA-G2-A3VY_ct-label.nii.gz pelvis_3d_lands.fcsv 1-bd7b_pd.h5 - pelvis_regi_1-bd7b.h5 left_femur_regi_1-bd7b.h5 right_femur_regi_1-bd7b.h5 left_femur_rel_1-bd7b.h5 right_femur_rel_1-bd7b.h5 regi_debug_1-bd7b.h5
 ```
 
+The replay movies are created with the following command:
 ```
 xreg-regi2d3d-replay --proj-ds 0.5 --video-fps 10 regi_debug_1-bd7b.h5
 ```
 
 ![1-bd7b Regi. Edges Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_edges.gif)![1-bd7b Regi. DRR Movie](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_mov.gif)
 
+Although the edge overlay movie indicates that the right femur is not aligned, this was to be expected given the small visbility of it in this view.
+The pelvis appears to register well and the appearance of the left femur's greater trochanter most likely produced the reasonable looking registration of the left femur.
+
+The following commands allow us to visualize the poses of the pelvis and left femur with respect to the projective geometry.
+The right femur is not included due to the limited field of view.
 ```
 xreg-create-mesh TCGA-G2-A3VY_ct-label.nii.gz pelvis.ply 1 2
 xreg-create-mesh TCGA-G2-A3VY_ct-label.nii.gz left_femur.ply 5
 xreg-draw-xray-scene -i 1-bd7b_pd.h5 pelvis.ply pelvis_regi_1-bd7b.h5 left_femur.ply left_femur_regi_1-bd7b.h5  --bg-color 1 1 1 --mesh-color-bone
 ```
+
+We can see that the 3D models appear to align very well for this 2D view:
 
 ![1-bd7b Regi. Scene View 1](examples/tcia_hip_radiograph_rigid_2d_3d/1-bd7b_regi_scene_1.png)
 
@@ -237,8 +269,8 @@ xreg-draw-xray-scene -i 1-bd7b_pd.h5 pelvis.ply pelvis_regi_1-bd7b.h5 left_femur
 
 ## Limitations
 
-* TODO: comment on 3D resolution of the TCIA data (5 mm slice spacing).
-* TODO: clinical relevance of the radiograph data - was the patient actually standing?
+* The 5 mm slice spacing of the CT data in this example restricts our visualization ability (both 3D and registration replay movies). However, it appears that the registration was able to succeed when a sufficient view of the femurs was available. Given that many clinical scan protocols have a minimum slice spacing of 3 mm, it is important that registration should be compatible with lower-resolution data.
+* As these radiographs were obtained from TCIA and appear to be focused on the bladder, they are not a perfect example of a clinically relevant application. For example, it is unknown if the patient was actually standing in these views, and if not, the radiographs will not provide any information about the hip joint under load. If anyone is willing to share, or knows of a publically accessible, set of clinically relevant hip radiographs, I would be more than willing to update this example accordingly. We would also expect to see better registration performance, as most hip radiographs show larger views of the femur, including the femoral shafts which are not seen in any of the radiographs used here.
 
 ## Data References
 The results shown here are in whole or part based upon data generated by the TCGA Research Network: http://cancergenome.nih.gov/.
