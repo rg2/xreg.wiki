@@ -73,6 +73,20 @@ xReg uses several different file formats to store data:
   * Rigid transformations are stored in HDF5 files (`.h5`) using a layout specified by ITK. These are also loadable by 3D Slicer, but may need to be inverted after loading.
   * Landmark annotations are stored in 3D Slicer's [FCSV](https://www.slicer.org/wiki/Modules:Fiducials-Documentation-3.4) file format. This allows annotations made in 3D Slicer to be easily used by the xReg library and programs. As FCSV files saved by 3D Slicer use the RAS coordinate frame, all xReg programs will perform an RAS to LPS conversion unless specified by the user.
 
+## DICOM
+Since the most common format used to represent medical images is Digital Imaging and Communications in Medicine (DICOM), xReg provides several methods for converting data from DICOM format into simplified formats usable by xReg and, sometimes, other tools such as 3D Slicer.
+
+The following command line applications are included in the xReg repository:
+  * [`xreg-convert-dicom-vols`](../tree/master/apps/image_io/convert_resample_dicom): This utility is used to convert, and optionally resample, one or more volumetric scans into one or more volume files (e.g. NIFTI, NRRD, MHD, etc.). When a root directory containing many patients, studies, series, etc., the tool will organize the DICOM files and create a new volume file for each series. A multitude of processing options exist are may be listed by passing the `--help`/`-h` flags.
+  * [`xreg-convert-dicom-radiograph`](../tree/master/apps/image_io/convert_radiograph_dicom_to_proj_data): This tool will convert a DICOM file representing a 2D radiograph, or multi-frame radiograph/video-fluoroscopy, into a HDF5 projection data file. When metadata such as pixel spacing is not available, as is common with frames stored from an image intensifier, the tool may attempt to estimate the values when other metadata, such as detector size, is available. Pixel spacings and other metadata, such as source-to-detector distance, may also be overridden using command line parameters.
+
+The xReg library includes routines and structures for reading and storing DICOM data with interfaces in the following header files:
+  * [`xregDICOMUtils.h `](../tree/master/lib/file_formats/xregDICOMUtils.h):
+    * The `DICOMFIleBasicFields` structure is used to store the metadata found in a DICOM file and is populated from disk using the `ReadDICOMFileBasicFields` function. `boost::optional` is used to store fields that optional depending on other values found in the DICOM metadata.
+    * The `ReorderAndCheckDICOMInfos` routine may be used for organizing a collection of DICOM metadata hierarchically by patient, study and series.
+    * Various other routines exist for common tasks, such as checking whether a DICOM is a localizer, secondary image, derived image, etc.
+  * [`xregReadProjDataFromDICOM.h`](../tree/master/lib/file_formats/xregReadProjDataFromDICOM.h): Routines for reading a 2D radiograph (or multi-frame sequence of 2D radiograph/video-fluoroscopy) from a DICOM file and populating a list of `ProjData` structures.
+
 # Code and Programs for Related Publications
 The xReg library and supporting executables have been used for research leading to various publications.
 Some of these publications are listed below, along with links to any available source code.
