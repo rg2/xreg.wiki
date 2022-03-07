@@ -1,6 +1,7 @@
 # C-arm Orbital Rotation Axis Calculation
 ## Introduction
-TODO
+TODO: Provide motivation and describe the overall strategy.
+
 ## Running the Example
 ### Acquiring the Data
 Download the sawbones dataset here (link will be published soon).
@@ -57,10 +58,19 @@ See the data acquisition section above for a link to a previously created ROI fi
 
 The full CT volume may be cropped with the following command:
 ```
-xreg-crop-vol saw_bone_01_FC18.nii.gz cut_pelvis_roi.acsv saw_bone_01_FC18_crop.nii.gz
+xreg-crop-vol saw_bone_00_FC18.nii.gz cut_pelvis_roi.acsv saw_bone_00_FC18_crop.nii.gz
 ```
 
+The cropped volume may then be visualized in 3D Slicer:
+![Cropped CT Coronal Slice](examples/c-arm_orbital_rotation/cropped_ct_screenshot_01.png)
+![Cropped CT Axial Slice](examples/c-arm_orbital_rotation/cropped_ct_screenshot_02.png)
+![Cropped CT Volume Rendering](examples/c-arm_orbital_rotation/cropped_ct_screenshot_03.png)
+
+The separate acetabulum fragment and the scanner bed are still visible in this cropped volume, which will most likely reduce the quality of the 2D/3D registrations. One possible solution, which is discussed in the following section, would be to segment the object we are concerned with.
+
 ### Segmentation
+
+
 
 ### Registrations to 2D Fluoroscopy
 TODO: link to Python script with all commands.
