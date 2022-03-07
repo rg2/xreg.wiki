@@ -20,7 +20,7 @@ A region of interest (ROI) used to tightly crop the original CT volume to the ap
 
 A labeling labeling of the phantom objection from the cropped CT is available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/saw_bone_00_FC18_crop-label.nii.gz)
 
-3D landmarks of the phantom object are available [here](examples/c-arm_orbital_rotation/).
+3D landmarks of the phantom object are available [here](examples/c-arm_orbital_rotation/ct_lands.fcsv).
 
 2D landmarks for fluoroscopy frames 39-69 are available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/sawbones_2d_landmarks.zip) and may be extracted into the working directory:
 ```
@@ -106,7 +106,31 @@ This should produce a view similar to the following:
 ![3D View of Segmented Mesh](examples/c-arm_orbital_rotation/ct_segmentation_08.png)
 
 ### Landmark Annotations
-TODO: 3D Landmarks
+Corresponding sets of landmarks must be established in the 3D CT coordinate frame and each 2D view in order to initialize each 2D/3D registration. At least 4 corresponding landmarks must be annotated in each view to perform this initialization.
+The following anatomical landmarks will be used in this example:
+  * Left and right anterior superior iliac spine (ASIS-l, ASIS-r),
+  * Right anterior inferior iliac spine (AIIS-r),
+  * Right femoral head center (FH-r),
+  * Right greater sciatic notch (GSN-r),
+  * Inferior tip of sacrum (IS),
+  * Left and right inferior obturator foramen (IOF-l, IOF-r),
+  * Left and right medial obturator foramen (MOF-l, MOF-r),
+  * Left and right superior pubis symphysis (SPS-l SPS-r),
+  * Left and right inferior pubis symphysis (IPS-l, IPS-r).
+
+The sawbones object has two metallic screws which connect each hemipelvis to the sacrum. The left and right screw heads (SH-l, SH-r) and screw tips (ST-l, ST-r) are used as landmarks.
+
+Four metallic beads that were inserted into the ilium surface will also be used. Starting from most superior and in clockwise order (when viewing at an AP perspective in front of the patient), they are numbered 1, 2, 3, 4.
+
+The large number of landmarks is necessary in order to have a sufficient number of visible landmarks in each 2D view.
+
+The following images show example 3D annotations overlaid on a 3D mesh created from the segmentation and a volume rendering thresholded to best show the metallic objects:
+![CT Landmarks Segmentation](examples/c-arm_orbital_rotation/lands_ct_1.png)
+![CT Landmarks Volume Rendering](examples/c-arm_orbital_rotation/lands_ct_2.png)
+
+Save these landmarks as `ct_lands.fcsv`.
+See the data acquisition section above for a link to a previous annotation.
+
 TODO: 2D Landmarks
 
 ### Registrations to 2D Fluoroscopy

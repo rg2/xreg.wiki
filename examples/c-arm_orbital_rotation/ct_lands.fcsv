@@ -1,0 +1,25 @@
+# Markups fiducial file version = 4.10
+# CoordinateSystem = 0
+# columns = id,x,y,z,ow,ox,oy,oz,vis,sel,lock,label,desc,associatedNodeID
+vtkMRMLMarkupsFiducialNode_0,147.600,16.721,-547.303,0.000,0.000,0.000,1.000,1,1,0,ASIS-r,,
+vtkMRMLMarkupsFiducialNode_1,-83.386,72.276,-571.645,0.000,0.000,0.000,1.000,1,1,0,ASIS-l,,
+vtkMRMLMarkupsFiducialNode_2,128.285,4.337,-586.878,0.000,0.000,0.000,1.000,1,1,0,AIIS-r,,
+vtkMRMLMarkupsFiducialNode_3,85.721,-54.788,-585.288,0.000,0.000,0.000,1.000,1,1,0,GSN-r,,
+vtkMRMLMarkupsFiducialNode_4,32.203,40.219,-649.910,0.000,0.000,0.000,1.000,1,1,0,SPS-l,,
+vtkMRMLMarkupsFiducialNode_5,30.092,18.334,-671.874,0.000,0.000,0.000,1.000,1,1,0,IPS-l,,
+vtkMRMLMarkupsFiducialNode_6,51.256,39.117,-648.274,0.000,0.000,0.000,1.000,1,1,0,SPS-r,,
+vtkMRMLMarkupsFiducialNode_7,50.321,23.152,-669.427,0.000,0.000,0.000,1.000,1,1,0,IPS-r,,
+vtkMRMLMarkupsFiducialNode_8,4.460,11.522,-662.975,0.000,0.000,0.000,1.000,1,1,0,MOF-l,,
+vtkMRMLMarkupsFiducialNode_9,67.002,1.781,-658.540,0.000,0.000,0.000,1.000,1,1,0,MOF-r,,
+vtkMRMLMarkupsFiducialNode_10,87.886,-34.885,-668.484,0.000,0.000,0.000,1.000,1,1,0,IOF-r,,
+vtkMRMLMarkupsFiducialNode_11,113.942,-25.452,-620.590,0.000,0.000,0.000,1.000,1,1,0,FH-r,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_12,1.070,-84.922,-622.095,0.000,0.000,0.000,1.000,1,1,0,IS,,
+vtkMRMLMarkupsFiducialNode_13,41.305,-49.837,-565.357,0.000,0.000,0.000,1.000,1,1,0,ST-r,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_14,-20.865,-26.923,-562.663,0.000,0.000,0.000,1.000,1,1,0,ST-l,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_15,76.987,-66.646,-567.612,0.000,0.000,0.000,1.000,1,1,0,SH-r,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_16,-59.374,-28.985,-577.214,0.000,0.000,0.000,1.000,1,1,0,SH-l,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_17,-75.037,7.035,-541.187,0.000,0.000,0.000,1.000,1,1,0,1,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_18,-81.183,32.410,-560.108,0.000,0.000,0.000,1.000,1,1,0,2,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_19,-68.262,28.474,-580.160,0.000,0.000,0.000,1.000,1,1,0,4,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_20,-64.410,-4.269,-560.145,0.000,0.000,0.000,1.000,1,1,0,3,,vtkMRMLScalarVolumeNode1
+vtkMRMLMarkupsFiducialNode_21,-30.426,-15.365,-675.294,0.000,0.000,0.000,1.000,1,1,0,IOF-l,,vtkMRMLModelNode4
