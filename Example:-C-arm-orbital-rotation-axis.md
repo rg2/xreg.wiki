@@ -16,7 +16,7 @@ Although some manual annotation is required in order to fully complete the proce
 
 A region of interest (ROI) used to tightly crop the original CT volume to the appropriate phantom object is available [here](examples/c-arm_orbital_rotation/).
 
-A labeling labeling of the phantom objection from the cropped CT is available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/saw_bone_01_FC18_crop-label.nii.gz)
+A labeling labeling of the phantom objection from the cropped CT is available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/saw_bone_00_FC18_crop-label.nii.gz)
 
 3D landmarks of the phantom object are available [here](examples/c-arm_orbital_rotation/).
 
@@ -69,8 +69,43 @@ The cropped volume may then be visualized in 3D Slicer:
 The separate acetabulum fragment and the scanner bed are still visible in this cropped volume, which will most likely reduce the quality of the 2D/3D registrations. One possible solution, which is discussed in the following section, would be to segment the object we are concerned with.
 
 ### Segmentation
+Segmenting the larger sawbones pelvis fragment is possible with some basic operations using the Segmentation module in 3D Slicer.
 
+First, a thresholding is performed, labeling all voxels with intensities greater than -819 HU as foreground:
+![Threshold CT Coronal Slice](examples/c-arm_orbital_rotation/ct_segmentation_01.png)
 
+Next, the "islands" tools are used to interactively click on the acetabulum fragment group of labels and remove it:
+![Fragment Remove Islands CT Coronal Slice Before](examples/c-arm_orbital_rotation/ct_segmentation_02.png)
+![Fragment Remove Islands CT Coronal Slice After](examples/c-arm_orbital_rotation/ct_segmentation_03.png)
+
+The pelvis object labels are disconnected from the scanner bed labels by first performing an erosion using the "Shrink" option of the "Margin" tools with a size of 2 mm. The first screenshot below is just prior to erosion and the second screenshot is just afterwards:
+![CT Axial Slice Before Erosion](examples/c-arm_orbital_rotation/ct_segmentation_04.png)
+![CT Axial Slice After Erosion](examples/c-arm_orbital_rotation/ct_segmentation_05.png)
+
+Once again, the "islands" tool is used. This time, only the large pelvis group of labels is kept by using the "Keep Selected Island" tool:
+![CT Axial Slice After Selecting Pelvis Island](examples/c-arm_orbital_rotation/ct_segmentation_06.png)
+
+Finally, correct pelvis labels that were removed during the erosion operation are restored using a dilation operation. This is accomplished using the "Grow" option of the "Margin" tools with a size of 2 mm:
+![CT Axial Slice After Dilation](examples/c-arm_orbital_rotation/ct_segmentation_07.png)
+
+That completes the labeling process. It is important to emphasize that the labeling does not need to be perfect, but rather "good enough" to enable quality 2D/3D registrations.
+
+This segmentation is exported to a labelmap and saved to disk as `saw_bone_00_FC18_crop-label.nii.gz`.
+
+See the data acquisition section above for a link to a previously created labeling.
+
+For futher validation of the segmentation, a 3D mesh may be created and visualized using the following commands:
+```
+xreg-create-mesh saw_bone_00_FC18_crop-label.nii.gz pelvis_mesh.h5
+xreg-show-mesh pelvis_mesh.h5 --mesh-color-bone
+```
+
+This should produce a view similar to the following:
+![3D View of Segmented Mesh](examples/c-arm_orbital_rotation/ct_segmentation_08.png)
+
+### Landmark Annotations
+TODO: 3D Landmarks
+TODO: 2D Landmarks
 
 ### Registrations to 2D Fluoroscopy
 TODO: link to Python script with all commands.
