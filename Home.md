@@ -63,7 +63,9 @@ Help generate this section by asking some questions via the repository [issues p
     - The typical way to accomplish this is to create a new class that inherits from an appropriate CPU or OpenCL base class. Additional information for extending the library is provided [[here|Extending-the-Library]].
 8. What's up with the non-trivial extrinsic transformation in most of the example projection data?
     - This matrix represents a transformation to a coordinate frame that has an origin and X-axis set to mimic orbital rotations of a [Siemens CIOS Fusion C-arm](https://www.siemens-healthineers.com/en-us/surgical-c-arms-and-navigation/mobile-c-arms/cios-fusion). This is convenient for modeling the non-isocentric rotations of the CIOS Fusion.
-9. I've used xReg in my own work, are there any restrictions on its use or distribution?
+9. Some published methods require C-arm calibration or knowledge of the orbital rotation axis, can xReg be used to calculate this information?
+    - Yes. An example of calculating the orbital rotation axis using intensity-based 2D/3D registrations is found [[here|Example:-C-arm-orbital-rotation-axis]]. Although an optimization over intrinsic parameters is possible using the [`CamSourceObjPoseOptVars`](../tree/master/lib/regi/xregSE3OptVars.h#L269-L284) type, a concrete example is currently not provided.
+10. I've used xReg in my own work, are there any restrictions on its use or distribution?
     - We only ask that you cite the most appropriate research papers and adhere to the terms of the [MIT license](../tree/master/LICENSE) in your software. See [[this page|Licensing-and-Attribution]] page for further details.
 
 # File Formats
