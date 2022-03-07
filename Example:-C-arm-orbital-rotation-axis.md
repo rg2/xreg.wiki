@@ -131,7 +131,19 @@ The following images show example 3D annotations overlaid on a 3D mesh created f
 Save these landmarks as `ct_lands.fcsv`.
 See the data acquisition section above for a link to a previous annotation.
 
-TODO: 2D Landmarks
+The 2D landmarks for each fluoroscopy image may be annotated by opening each DICOM file in 3D Slicer and picking the visible landmarks.
+As written, this example will assume that landmarks are annotated for projections 39-69.
+However, users are free to annotate different sets of images and update the appropriate commands as needed.
+Each projection's annotations are assumed to be saved in their own FCSV file within a `sawbones_2d_landmarks` subdirectory with filename equal to the DICOM file name with a `.fcsv` suffix. For example, `sawbones_2d_landmarks/39_1.fcsv` would store the landmarks for the projection image: `sawbones/fluoro/39_1`.
+
+Example annotations for projections 40, 42, 43, 57 and 69 are shown in the following images:
+![2D Annotations Projection 40](examples/c-arm_orbital_rotation/lands_2D_40.png)
+![2D Annotations Projection 42](examples/c-arm_orbital_rotation/lands_2D_42.png)
+![2D Annotations Projection 43](examples/c-arm_orbital_rotation/lands_2D_43.png)
+![2D Annotations Projection 57](examples/c-arm_orbital_rotation/lands_2D_57.png)
+![2D Annotations Projection 69](examples/c-arm_orbital_rotation/lands_2D_69.png)
+
+See the data acquisition section above for a link to previous 2D annotations saved in a single .zip file.
 
 ### Registrations to 2D Fluoroscopy
 TODO: link to Python script with all commands.
