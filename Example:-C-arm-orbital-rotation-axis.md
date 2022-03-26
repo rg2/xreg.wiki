@@ -80,6 +80,8 @@ Segmenting the larger sawbones pelvis fragment is possible with some basic opera
 First, a thresholding is performed, labeling all voxels with intensities greater than -819 HU as foreground:
 ![Threshold CT Coronal Slice](examples/c-arm_orbital_rotation/ct_segmentation_01.png)
 
+This threshold value was found by manually adjusting the slider and interpreting the segmentation preview.
+
 Next, the "islands" tools are used to interactively click on the acetabulum fragment group of labels and remove it:
 ![Fragment Remove Islands CT Coronal Slice Before](examples/c-arm_orbital_rotation/ct_segmentation_02.png)
 ![Fragment Remove Islands CT Coronal Slice After](examples/c-arm_orbital_rotation/ct_segmentation_03.png)
@@ -98,7 +100,7 @@ That completes the labeling process. It is important to emphasize that the label
 
 This segmentation is exported to a labelmap and saved to disk as `saw_bone_00_FC18_crop-label.nii.gz`.
 
-See the data acquisition section above for a link to a previously created labeling.
+A previously created labeling is available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/saw_bone_00_FC18_crop-label.nii.gz).
 
 For futher validation of the segmentation, a 3D mesh may be created and visualized using the following commands:
 ```
