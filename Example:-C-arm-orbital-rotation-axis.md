@@ -23,6 +23,8 @@ Although some manual annotation is required in order to fully complete the proce
 ```
 unzip sawbones_2d_landmarks.zip
 ```
+  * Python script for batch fluoroscopy conversion, 2D/3D registration and world coordinate frame calculation is available [here](examples/c-arm_orbital_rotation/c-arm_orbital_rotation_example.py).
+
 ### Convert the DICOM CT Series to 3D NIFTI Files
 Conversion of the DICOM CT series is accomplished using the following command:
 ```
@@ -195,27 +197,63 @@ Unlike the view for projection 57, the above image includes a rendering of the c
 Note that the X-axis runs parallel with increasing column direction, the Y-axis runs parallel with increasing row direction and the Z-axis is orthogonal to the detector plane and increasing from the detector towards the X-ray source.
 The X-ray source is located at the origin, (0,0,0) and the principal point on the detector is located in the center of the fluoroscopy image.
 
+This conversion process, which needs to be performed on each projection, is best executed as a script in order to avoid repetitive typing and introducing possible mistakes.
+The python script available [here](examples/c-arm_orbital_rotation/c-arm_orbital_rotation_example.py) will perform this conversion in addition to the 2D/3D registrations and world frame calculation described in subsequent sections.
+
 ### 2D/3D Registrations to Each 2D Fluoroscopy View
-The next step consists of using the previous 3D and 2D annotations for registration of each 2D view.
+The next steps consists of using the previous 3D annotations and newly converted 2D projection data files to register each 2D view.
 
+The following command will register projection 57:
+```
+xreg-hip-surg-pelvis-single-view-regi-2d-3d -s saw_bone_00_FC18_crop-label.nii.gz saw_bone_00_FC18_crop.nii.gz ct_lands.fcsv 57_1_pd.h5 regi_57.h5 regi_debug_57.h5
+```
 
-TODO: link to Python script with all commands.
+The `-s saw_bone_00_FC18_crop-label.nii.gz` indicates that the 3D segmentation of the phantom object should be used to mask the 3D CT volume.
+`regi_57.h5` and `regi_debug_57.h5` are output files storing the registration rigid transformation and debug information saved during the registration process, respectively.
 
+The 3D geometry of the X-ray scene along with the registered phantom object may be displayed with the following command:
+```
+xreg-draw-xray-scene -i --mesh-color-bone 57_1_pd.h5 pelvis_mesh.h5 regi_57.h5
+```
 
-TODO: describe registration process:
+Providing the `pelvis_mesh.h5` argument will include the phantom object mesh in the rendering and the `regi_57.h5` argument uses the registration transform to update the pose of the phantom object.
 
+A view similar to the following should be obtained:
+![Proj. 57 View After Regi.](examples/c-arm_orbital_rotation/draw_xray_proj_data_regi_57.png)
+
+```
+xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_debug_57.h5 edges_57 mov_57 --boundary-edge-thresh-hu -800
+```
+
+The following command will register projection 39:
 ```
 xreg-hip-surg-pelvis-single-view-regi-2d-3d -s saw_bone_00_FC18_crop-label.nii.gz saw_bone_00_FC18_crop.nii.gz ct_lands.fcsv 39_1_pd.h5 regi_39.h5 regi_debug_39.h5
 ```
+
+Just as with projection 57, the X-ray scene may be plotted using the registered pose for projection 39:
+```
+xreg-draw-xray-scene -i --mesh-color-bone 39_1_pd.h5 pelvis_mesh.h5 regi_39.h5
+```
+
+This should produce a view similar to the following:
+![Proj. 39 View After Regi.](examples/c-arm_orbital_rotation/draw_xray_proj_data_regi_39.png)
 
 ```
 xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_debug_39.h5 edges_39 mov_39 --boundary-edge-thresh-hu -800
 ```
 
+Registration needs to be performed on each projection.
+Just as with the DICOM conversion process, this is best executed as a script.
+An example python script (the same script identified previously) is available [here](examples/c-arm_orbital_rotation/c-arm_orbital_rotation_example.py).
+
+### Updating Extrinsic Coordinate Frame
+
+TODO: Finish description.
+
 ```
-xreg-hip-surg-pelvis-single-view-regi-2d-3d -s saw_bone_00_FC18_crop-label.nii.gz saw_bone_00_FC18_crop.nii.gz ct_lands.fcsv 57_1_pd.h5 regi_57.h5 regi_debug_57.h5
+xreg-proj-cat 39_1_pd.h5 40_1_pd.h5 41_1_pd.h5 42_1_pd.h5 43_1_pd.h5 44_1_pd.h5 45_1_pd.h5 46_1_pd.h5 47_1_pd.h5 48_1_pd.h5 49_1_pd.h5 50_1_pd.h5 51_1_pd.h5 52_1_pd.h5 53_1_pd.h5 54_1_pd.h5 55_1_pd.h5 56_1_pd.h5 57_1_pd.h5 58_1_pd.h5 59_1_pd.h5 60_1_pd.h5 61_1_pd.h5 62_1_pd.h5 63_1_pd.h5 64_1_pd.h5 65_1_pd.h5 66_1_pd.h5 67_1_pd.h5 68_1_pd.h5 69_1_pd.h5 all_pd.h5
 ```
 
 ```
-xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_debug_57.h5 edges_57 mov_57 --boundary-edge-thresh-hu -800
+xreg-proj-make-fiducial-world all_pd.h5 regi_39.h5 regi_40.h5 regi_41.h5 regi_42.h5 regi_43.h5 regi_44.h5 regi_45.h5 regi_46.h5 regi_47.h5 regi_48.h5 regi_49.h5 regi_50.h5 regi_51.h5 regi_52.h5 regi_53.h5 regi_54.h5 regi_55.h5 regi_56.h5 regi_57.h5 regi_58.h5 regi_59.h5 regi_60.h5 regi_61.h5 regi_62.h5 regi_63.h5 regi_64.h5 regi_65.h5 regi_66.h5 regi_67.h5 regi_68.h5 regi_69.h5
 ```
