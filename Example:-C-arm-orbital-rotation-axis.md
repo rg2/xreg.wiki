@@ -15,15 +15,11 @@ unzip 10_sawbones.zip
 This will create a new `sawbones` directory.
 The CT scan data is located in `sawbones/ct` and the fluoroscopy data is located in `sawbones/fluoro`.
 
-Although some manual annotation is required in order to fully complete the processing steps of this example, example annotations are also available for use.
-
-A region of interest (ROI) used to tightly crop the original CT volume to the appropriate phantom object is available [here](examples/c-arm_orbital_rotation/cut_pelvis_roi.acsv).
-
-A labeling labeling of the phantom objection from the cropped CT is available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/saw_bone_00_FC18_crop-label.nii.gz)
-
-3D landmarks of the phantom object are available [here](examples/c-arm_orbital_rotation/ct_lands.fcsv).
-
-2D landmarks for fluoroscopy frames 39-69 are available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/sawbones_2d_landmarks.zip) and may be extracted into the working directory:
+Although some manual annotation is required in order to fully complete the processing steps of this example, example annotations are also available for use:
+  * A region of interest (ROI) used to tightly crop the original CT volume to the appropriate phantom object is available [here](examples/c-arm_orbital_rotation/cut_pelvis_roi.acsv),
+  * A labeling labeling of the phantom objection from the cropped CT is available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/saw_bone_00_FC18_crop-label.nii.gz),
+  * 3D landmarks of the phantom object are available [here](examples/c-arm_orbital_rotation/ct_lands.fcsv),
+  * 2D landmarks for fluoroscopy frames 39-69 are available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/sawbones_2d_landmarks.zip) and may be extracted into the working directory:
 ```
 unzip sawbones_2d_landmarks.zip
 ```
