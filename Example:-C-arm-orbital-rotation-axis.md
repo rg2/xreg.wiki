@@ -58,9 +58,9 @@ Next, annotate a ROI about the sawbones of interest so that it may be cropped in
 ![ROI CT Volume Rendering](examples/c-arm_orbital_rotation/ct_roi_03.png)
 
 Save the ROI to `cut_pelvis_roi.acsv`.
-An existing ROI is also available [here](examples/c-arm_orbital_rotation/cut_pelvis_roi.acsv).
 
-See the data acquisition section above for a link to a previously created ROI file. When loading this file, check the `Show Options` checkbox and select the `ROI` radial button.
+A previously created ROI file is also available [here](examples/c-arm_orbital_rotation/cut_pelvis_roi.acsv).
+When loading this file, check the `Show Options` checkbox and select the `ROI` radial button.
 
 The full CT volume may be cropped with the following command:
 ```
