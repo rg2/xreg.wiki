@@ -135,11 +135,15 @@ The following images show example 3D annotations overlaid on a 3D mesh created f
 ![CT Landmarks Volume Rendering](examples/c-arm_orbital_rotation/lands_ct_2.png)
 
 Save these landmarks as `ct_lands.fcsv`.
-See the data acquisition section above for a link to a previous annotation.
+A previous set of 3D annotations is available [here](examples/c-arm_orbital_rotation/ct_lands.fcsv).
 
-The 2D landmarks for each fluoroscopy image may be annotated by opening each DICOM file in 3D Slicer and picking the visible landmarks.
-As written, this example will assume that landmarks are annotated for projections 39-69.
+The 2D landmarks for each fluoroscopy image may be annotated by opening each fluoroscopy DICOM file (located in `sawbones/fluoro/dicom`) in 3D Slicer and picking the visible landmarks.
+The desired DICOM files may be loaded into 3D Slicer by either using the "Data" button or by dragging and dropping the files into the 3D Slicer window.
+It is **not** necessary to use the separate DICOM module in 3D Slicer.
+
+This example will assume that landmarks are annotated for projections 39-69.
 However, users are free to annotate different sets of images and update the appropriate commands as needed.
+
 Each projection's annotations are assumed to be saved in their own FCSV file within a `sawbones_2d_landmarks` subdirectory with filename equal to the DICOM file name with a `.fcsv` suffix. For example, `sawbones_2d_landmarks/39_1.fcsv` would store the landmarks for the projection image: `sawbones/fluoro/39_1`.
 
 Example annotations for projections 40, 42, 43, 57 and 69 are shown in the following images:
@@ -149,7 +153,7 @@ Example annotations for projections 40, 42, 43, 57 and 69 are shown in the follo
 ![2D Annotations Projection 57](examples/c-arm_orbital_rotation/lands_2D_57.png)
 ![2D Annotations Projection 69](examples/c-arm_orbital_rotation/lands_2D_69.png)
 
-See the data acquisition section above for a link to previous 2D annotations saved in a single .zip file.
+Previous 2D annotations saved in a single .zip file are available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/sawbones_2d_landmarks.zip).
 
 ### Registrations to 2D Fluoroscopy
 TODO: link to Python script with all commands.
