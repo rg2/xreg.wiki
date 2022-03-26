@@ -7,16 +7,17 @@ TODO: Provide motivation and describe the overall strategy.
 ## Running the Example
 ### Acquiring the Data
 Download the sawbones dataset here (link will be published soon).
-The `sawbones.zip` file contains a CT scan of several sawbones phantom objects and a collection 2D fluoroscopy images of one phantom.
+The `10_sawbones.zip` file contains a CT scan of several sawbones phantom objects and a collection 2D fluoroscopy images of one phantom.
 Extract the contents:
 ```
-unzip sawbones.zip
+unzip 10_sawbones.zip
 ```
+This will create a new `sawbones` directory.
 The CT scan data is located in `sawbones/ct` and the fluoroscopy data is located in `sawbones/fluoro`.
 
 Although some manual annotation is required in order to fully complete the processing steps of this example, example annotations are also available for use.
 
-A region of interest (ROI) used to tightly crop the original CT volume to the appropriate phantom object is available [here](examples/c-arm_orbital_rotation/).
+A region of interest (ROI) used to tightly crop the original CT volume to the appropriate phantom object is available [here](examples/c-arm_orbital_rotation/cut_pelvis_roi.acsv).
 
 A labeling labeling of the phantom objection from the cropped CT is available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/saw_bone_00_FC18_crop-label.nii.gz)
 
@@ -31,12 +32,14 @@ Conversion of the DICOM CT series is accomplished using the following command:
 ```
 xreg-convert-dicom-vols --name-w-conv ./sawbones/ct .
 ```
+This will retain the native spacing of each DICOM series - no resampling is performed.
 The `--name-w-conv` flag will incorporate the convolution kernel used for 3D reconstruction into the output file names. This will allow us to more easily choose the appropriate series.
 After the command completes, the following files should exist:
   * `saw_bone_00_FC18.nii.gz`
   * `saw_bone_01_FC30.nii.gz`
 
 `FC18` indicates a soft-tissue reconstruction kernel and `FC30` indicates a bone reconstruction kernel. The soft-tissue reconstruction file, `saw_bone_00_FC18.nii.gz`, will be used in this example.
+The reconstruction kernel type may also be inferred by reading the `Series Description` DICOM tag (`0008|103e`) using the `xreg-report-dcm` tool. The series with description text containing "Bone" indicates a bone tissue reconstruction, while the description text with "Body" indicates a soft-tissue reconstruction.
 
 ### Cropping to the Phantom Object
 When opening up the CT volume in 3D Slicer, it is easily seen that more than one sawbones object is present in the scan.
@@ -47,7 +50,7 @@ This is demonstrated in the following coronal slice and volume rendering:
 Manual adjustment of the windowing enhances the contrast between the objects and air:
 ![Adjusted Window](examples/c-arm_orbital_rotation/uncropped_ct_screenshot_03.png)
 
-The most superior (top) sawbones phantom object will be used in this example. Osteotomies were performed on this object prior to imaging and is the reason for the missing left acetabulum, which is actually located inferior to this object in the scan.
+The most superior (top) sawbones phantom object will be used in this example. Osteotomies were performed on this object prior to imaging and is the reason for the missing left acetabulum, which is actually located inferior to this object in the scan (most easily seen in the volume rendering above).
 
 Next, annotate a ROI about the sawbones of interest so that it may be cropped into a sub-volume:
 ![ROI CT Coronal Slice](examples/c-arm_orbital_rotation/ct_roi_01.png)
@@ -55,6 +58,7 @@ Next, annotate a ROI about the sawbones of interest so that it may be cropped in
 ![ROI CT Volume Rendering](examples/c-arm_orbital_rotation/ct_roi_03.png)
 
 Save the ROI to `cut_pelvis_roi.acsv`.
+An existing ROI is also available [here](examples/c-arm_orbital_rotation/cut_pelvis_roi.acsv).
 
 See the data acquisition section above for a link to a previously created ROI file. When loading this file, check the `Show Options` checkbox and select the `ROI` radial button.
 
