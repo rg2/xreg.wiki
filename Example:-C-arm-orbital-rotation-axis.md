@@ -151,5 +151,71 @@ Example annotations for projections 40, 42, 43, 57 and 69 are shown in the follo
 
 Previous 2D annotations saved in a single .zip file are available [here](https://raw.githubusercontent.com/wiki/rg2/xreg/examples/c-arm_orbital_rotation/sawbones_2d_landmarks.zip).
 
-### Registrations to 2D Fluoroscopy
+### Conversion of Fluoroscopy DICOM
+Prior to registering each 2D fluoroscopy view, each 2D DICOM file needs to be converted to an HDF5 projection data file that will store the pixel data, appropriate geometry metadata data and locations of the 2D landmarks.
+
+The following command will perform this conversion for projection 57:
+```
+xreg-convert-dicom-radiograph --no-bayview-check sawbones/fluoro/dicom/57_1 57_1_pd.h5 sawbones_2d_landmarks/57_1.fcsv
+```
+
+This converts the `57_1` DICOM file and the `57_1.fcsv` landmarks file into a single `57_1_pd.h5` file.
+
+The `--no-bayview-check` indicates that the DICOM file should not be checked for any metadata that would indicate that the DICOM file was created by the Siemens CIOS Fusion C-arm from the Johns Hopkins Bayview Lab.
+An extrinsic camera model is populated using a previously completed calibration process when this flag is absent and the DICOM is determined to have been created at the Bayview lab.
+We want to pass this flag since this example uses data from the Bayview lab and our current goal is to demonstrate this extrinsic cacluation from scratch.
+
+The geometry of the X-ray imaging scene may be viewed with the following command:
+```
+xreg-draw-xray-scene -i -l 57_1_pd.h5
+```
+
+Which should produce a view similar to the following:
+![Proj. 57 View Before Regi.](examples/c-arm_orbital_rotation/draw_xray_proj_data_convert_57.png)
+
+The `-i` flag indicates that the fluoroscopy image should be rendered on the physical location of the X-ray detector.
+The `-l` flag indicates that 2D landmarks should be drawn as small spheres on the X-ray detector.
+The large green sphere in view indicates the location of the X-ray source and the line connecting the X-ray source and principal point on the X-ray detector is dneoted by the thin green line.
+
+Projection 39 may be converted using the following command:
+```
+xreg-convert-dicom-radiograph --no-bayview-check sawbones/fluoro/dicom/39_1 39_1_pd.h5 sawbones_2d_landmarks/39_1.fcsv
+```
+
+Just as with projection 57, the X-ray scene may be visualized with this command:
+```
+xreg-draw-xray-scene -i -l 39_1_pd.h5
+```
+
+A view similar to the following should be produced:
+![Proj. 39 View Before Regi.](examples/c-arm_orbital_rotation/draw_xray_proj_data_convert_39.png)
+
+Unlike the view for projection 57, the above image includes a rendering of the coordinate system axes, which may be toggled on and off by the user by pressing the `a` key.
+
+Note that the X-axis runs parallel with increasing column direction, the Y-axis runs parallel with increasing row direction and the Z-axis is orthogonal to the detector plane and increasing from the detector towards the X-ray source.
+The X-ray source is located at the origin, (0,0,0) and the principal point on the detector is located in the center of the fluoroscopy image.
+
+### 2D/3D Registrations to Each 2D Fluoroscopy View
+The next step consists of using the previous 3D and 2D annotations for registration of each 2D view.
+
+
 TODO: link to Python script with all commands.
+
+
+TODO: describe registration process:
+
+```
+xreg-hip-surg-pelvis-single-view-regi-2d-3d -s saw_bone_00_FC18_crop-label.nii.gz saw_bone_00_FC18_crop.nii.gz ct_lands.fcsv 39_1_pd.h5 regi_39.h5 regi_debug_39.h5
+```
+
+```
+xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_debug_39.h5 edges_39 mov_39 --boundary-edge-thresh-hu -800
+```
+
+```
+xreg-hip-surg-pelvis-single-view-regi-2d-3d -s saw_bone_00_FC18_crop-label.nii.gz saw_bone_00_FC18_crop.nii.gz ct_lands.fcsv 57_1_pd.h5 regi_57.h5 regi_debug_57.h5
+```
+
+```
+xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_debug_57.h5 edges_57 mov_57 --boundary-edge-thresh-hu -800
+```
