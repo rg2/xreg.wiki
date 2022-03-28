@@ -229,13 +229,13 @@ xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_d
 Each frame of `mov_57.mp4` is a digitally reconstructed radiograph (DRR) of the phantom object created using the current estimate of the phantom's pose.
 A video similar to the following should be produced:
 
-TODO: mov_57.mp4
+![mov_57.mp4](examples/c-arm_orbital_rotation/mov_57.gif)
 
 Each frame of `edges_57.mp4` contains a base image of the measured fluoroscopic view (e.g. pixels of DICOM `57_1`) with green edge features overlaid in green.
 These edge features are calculated using the phantom object's current pose (boundary edges of the projected object and Canny edges computed from the DRR).
 The `edges_57.mp4` video should appear similar to the following:
 
-TODO: edges_57.mp4
+![edges_57.mp4](examples/c-arm_orbital_rotation/edges_57.gif)
 
 The following command will register projection 39:
 ```
@@ -256,8 +256,8 @@ xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_d
 ```
 
 Videos similar to the following should be produced:
-
-TODO: edges_39 and mov_39
+![edges_39.mp4](examples/c-arm_orbital_rotation/edges_39.gif)
+![mov_39.mp4](examples/c-arm_orbital_rotation/mov_39.gif)
 
 Registration needs to be performed on each projection.
 Just as with the DICOM conversion process, this is best executed as a script.
