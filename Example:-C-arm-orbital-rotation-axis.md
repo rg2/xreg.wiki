@@ -221,9 +221,21 @@ Providing the `pelvis_mesh.h5` argument will include the phantom object mesh in 
 A view similar to the following should be obtained:
 ![Proj. 57 View After Regi.](examples/c-arm_orbital_rotation/draw_xray_proj_data_regi_57.png)
 
+The following command will create a pair of movies (`edges_57.mp4` and `mov_57.mp4`) that help visualize the phantom object's pose during each optimization iteration during the registration:
 ```
 xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_debug_57.h5 edges_57 mov_57 --boundary-edge-thresh-hu -800
 ```
+
+Each frame of `mov_57.mp4` is a digitally reconstructed radiograph (DRR) of the phantom object created using the current estimate of the phantom's pose.
+A video similar to the following should be produced:
+
+TODO: mov_57.mp4
+
+Each frame of `edges_57.mp4` contains a base image of the measured fluoroscopic view (e.g. pixels of DICOM `57_1`) with green edge features overlaid in green.
+These edge features are calculated using the phantom object's current pose (boundary edges of the projected object and Canny edges computed from the DRR).
+The `edges_57.mp4` video should appear similar to the following:
+
+TODO: edges_57.mp4
 
 The following command will register projection 39:
 ```
@@ -238,9 +250,14 @@ xreg-draw-xray-scene -i --mesh-color-bone 39_1_pd.h5 pelvis_mesh.h5 regi_39.h5
 This should produce a view similar to the following:
 ![Proj. 39 View After Regi.](examples/c-arm_orbital_rotation/draw_xray_proj_data_regi_39.png)
 
+The debug movies (`mov_39.mp4` and `edges_39.mp4`) are created using the following command:
 ```
 xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_debug_39.h5 edges_39 mov_39 --boundary-edge-thresh-hu -800
 ```
+
+Videos similar to the following should be produced:
+
+TODO: edges_39 and mov_39
 
 Registration needs to be performed on each projection.
 Just as with the DICOM conversion process, this is best executed as a script.
@@ -257,3 +274,40 @@ xreg-proj-cat 39_1_pd.h5 40_1_pd.h5 41_1_pd.h5 42_1_pd.h5 43_1_pd.h5 44_1_pd.h5 
 ```
 xreg-proj-make-fiducial-world all_pd.h5 regi_39.h5 regi_40.h5 regi_41.h5 regi_42.h5 regi_43.h5 regi_44.h5 regi_45.h5 regi_46.h5 regi_47.h5 regi_48.h5 regi_49.h5 regi_50.h5 regi_51.h5 regi_52.h5 regi_53.h5 regi_54.h5 regi_55.h5 regi_56.h5 regi_57.h5 regi_58.h5 regi_59.h5 regi_60.h5 regi_61.h5 regi_62.h5 regi_63.h5 regi_64.h5 regi_65.h5 regi_66.h5 regi_67.h5 regi_68.h5 regi_69.h5
 ```
+
+```
+xreg-draw-xray-scene -i --mesh-color-bone --draw-origin all_pd.h5 pelvis_mesh.h5 -
+```
+
+![Fiducial as world 1](examples/c-arm_orbital_rotation/fiducial_world_1.png)
+![Fiducial as world 2](examples/c-arm_orbital_rotation/fiducial_world_2.png)
+
+```
+xreg-proj-est-orbital-rot -u all_pd.h5
+```
+
+```
+xreg-draw-xray-scene -i --draw-origin all_pd.h5
+```
+
+![Orbital Cal. 1](examples/c-arm_orbital_rotation/orbital_cal_1.png)
+![Orbital Cal. 2](examples/c-arm_orbital_rotation/orbital_cal_2.png)
+
+Passing `-d -v` to `xreg-proj-est-orbital-rot` will enable verbose printing and a debug visualization.
+The verbose output will include the estimated amount of orbital rotation between consecutive views, an example from this data is shown below:
+```
+     0 -->  1 :  4.7 (deg.)
+     1 -->  2 :  3.9 (deg.)
+     2 -->  3 :  5.9 (deg.)
+     3 -->  4 :  5.1 (deg.)
+...
+    27 --> 28 :  5.0 (deg.)
+    28 --> 29 :  5.1 (deg.)
+    29 --> 30 :  5.2 (deg.)
+```
+
+The debug visualization plots the X-ray source positions along with a corresponding best-fit circle.
+A yellow sphere is used to mark the center of the circle, which will be used as the origin (center of rotation) of the updated coordinate frame.
+Vectors of the updated coordinate axes are also plotted incident at the circle center.
+The debug visualization should appear similar to the following:
+![Orbital Cal. Debug](examples/c-arm_orbital_rotation/orbital_cal_debug.png)
