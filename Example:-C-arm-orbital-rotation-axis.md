@@ -1,8 +1,30 @@
-# C-arm Orbital Rotation Axis Calculation
-This page is currently under construction!
+# Calculation of C-arm Orbit Information
+## Introduction and Motivation
+Computer assisted surgical systems that rely on 2D fluoroscopy to perform 3D navigation often rely on multiple views to recover 3D position and orientation information of important objects, such as tools or bony anatomy.
+Unfortunately, most C-arms found in the operating theater are not encoded and the relative pose information needed to establish a multiple-view geometry is not available.
+Although this information may be recovered using external fiducial objects or by using the patient's anatomy as the fiducial object, these approaches come at the cost of additional surgical equipment, potentially obscured diagnostic fluoroscopic fields of view, or the requirement for some manual, intraoperative, annotation of anatomy in order properly initialize a 6-degrees-of-freedom (DoF), rigid, 2D/3D registration of each 2D image.
+Assuming multiple views are collected by only undergoing an orbital rotation with respect to each other, then it is often feasible to perform patient-as-fiducial recovery of the multiple-view geometry in a computationally efficient manner while also minimizing any manual interaction from the user.
+This may be accomplished by registering a single-view well, potentially leveraging some manual annotation of landmarks for initialization of a 6-DoF search, and then subsequently optimizing over a single orbital rotation angle (1-DoF) for each subsquent view.
 
-## Introduction
-TODO: Provide motivation and describe the overall strategy.
+This intraoperative strategy is employed extensively by Grupp, et al. 2020 in order to track the motion of osteotomy bone fragments.
+The orbit information computed and used in Grupp, et al. 2020 was calculated at the start of a 16 month period of experimentation and remained sufficiently well-calibrated over the entire duration to successfully execute the registration strategy.
+Moreover, multiple other unrelated experiments were conducted throughout this period, which involved affixing structures of non-trivial weight to the X-ray detector and relocation of the C-arm unit amongst different laboratory areas.
+
+This example walks through the process of calculating the orbital rotation axis and center of orbital rotation for a C-arm using:
+  * a fiducial object,
+  * an existing CT scan of the fiducial object,
+  * and 2D fluoroscopic views of the fiducial object collected using an orbital rotation of the C-arm.
+
+The general strategy is as follows:
+  1. Collect CT of a phantom object,
+  1. Roughly annotate point landmarks in 3D object,
+  1. Collect a batch of 2D fluoroscopy views of the object solely through the use of orbital rotation,
+  1. Perform a 2D/3D registration of the object to each view,
+  1. Recover the multiple-view geometry by using the coordinate frame of the fiducial object,
+  1. Using the relative pose information between views, estimate the center of orbital rotation and orbital rotation axis.
+
+This pipeline does not make assumptions on the specific geometry of the fiducial object.
+Since general point-landmark features and image-intensities are used to perform registrations, this strategy should be robust to many different types of fiducial objects, making it ideal for use in a laboratory environment.
 
 ## Running the Example
 ### Acquiring the Data
@@ -337,3 +359,6 @@ A yellow sphere is used to mark the center of the circle, which will be used as 
 Vectors of the updated coordinate axes are also plotted incident at the circle center.
 The debug visualization should appear similar to the following:
 ![Orbital Cal. Debug](examples/c-arm_orbital_rotation/orbital_cal_debug.png)
+
+## References
+  * Grupp, Robert B., et al. "Pose estimation of periacetabular osteotomy fragments with intraoperative X-ray navigation." IEEE Transactions on Biomedical Engineering 67.2 (2020): 441-452.
