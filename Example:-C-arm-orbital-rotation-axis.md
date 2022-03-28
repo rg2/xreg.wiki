@@ -278,6 +278,7 @@ xreg-regi2d3d-replay --flip-rows --flip-cols --proj-ds 0.5 --video-fps 10 regi_d
 ```
 
 Videos similar to the following should be produced:
+
 ![edges_39.mp4](examples/c-arm_orbital_rotation/edges_39.gif)
 ![mov_39.mp4](examples/c-arm_orbital_rotation/mov_39.gif)
 
