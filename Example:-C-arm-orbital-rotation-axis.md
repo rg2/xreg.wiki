@@ -264,34 +264,60 @@ Just as with the DICOM conversion process, this is best executed as a script.
 An example python script (the same script identified previously) is available [here](examples/c-arm_orbital_rotation/c-arm_orbital_rotation_example.py).
 
 ### Updating Extrinsic Coordinate Frame
+Now that each view is registered to the phantom object, the extrinsic coordinate frames for each view may be updated using the registration transformations.
+This yields relative pose information between views and will eventually be used when calculating the orbital rotation axis and center of rotation.
 
-TODO: Finish description.
-
+First, all of the projection files are concatenated into a single projection data file using the following command:
 ```
 xreg-proj-cat 39_1_pd.h5 40_1_pd.h5 41_1_pd.h5 42_1_pd.h5 43_1_pd.h5 44_1_pd.h5 45_1_pd.h5 46_1_pd.h5 47_1_pd.h5 48_1_pd.h5 49_1_pd.h5 50_1_pd.h5 51_1_pd.h5 52_1_pd.h5 53_1_pd.h5 54_1_pd.h5 55_1_pd.h5 56_1_pd.h5 57_1_pd.h5 58_1_pd.h5 59_1_pd.h5 60_1_pd.h5 61_1_pd.h5 62_1_pd.h5 63_1_pd.h5 64_1_pd.h5 65_1_pd.h5 66_1_pd.h5 67_1_pd.h5 68_1_pd.h5 69_1_pd.h5 all_pd.h5
 ```
+The first batch of positional arguments indicate the projection data files which should be concatenated and the final positional argument indicates the output (destination) projection file.
+Projections are concatenated in the same order as their positions on  the command line.
+Assuming identical directory contents as created in this example, wildcards may also be used to achieve the same result with the following command: `xreg-proj-cat *_pd.h5 all_pd.h5`.
+The full command, without wildcards, is also executed as part of the python example script.
+This concatenation operation does not update any relative pose information.
 
+Relative pose information may be incorporated by updating each view's extrinsic parameters with the corresponding registration transformation.
+This process is also referred to as using a fiducial object to establish a world coordinate frame and may be performed using the following command:
 ```
 xreg-proj-make-fiducial-world all_pd.h5 regi_39.h5 regi_40.h5 regi_41.h5 regi_42.h5 regi_43.h5 regi_44.h5 regi_45.h5 regi_46.h5 regi_47.h5 regi_48.h5 regi_49.h5 regi_50.h5 regi_51.h5 regi_52.h5 regi_53.h5 regi_54.h5 regi_55.h5 regi_56.h5 regi_57.h5 regi_58.h5 regi_59.h5 regi_60.h5 regi_61.h5 regi_62.h5 regi_63.h5 regi_64.h5 regi_65.h5 regi_66.h5 regi_67.h5 regi_68.h5 regi_69.h5
 ```
+The wildcard command, `xreg-proj-make-fiducial-world all_pd.h5 regi_*.h5`, will not work properly since the working directory also contains `regi_debug_*.h5` files.
+However, if the debug files are moved to a separate directory the wildcard command will execute properly.
 
+The relative pose information may be verified by visually inspecting the X-ray scene with the following command:
 ```
 xreg-draw-xray-scene -i --mesh-color-bone --draw-origin all_pd.h5 pelvis_mesh.h5 -
 ```
+The final positional argument of `-` indicates the phantom object should be plotted using the identity pose.
+By passing `--draw-origin`, a yellow sphere will be drawn at the origin of the extrinsic coordinate frame.
 
+Views similar to the following should be obtained:
 ![Fiducial as world 1](examples/c-arm_orbital_rotation/fiducial_world_1.png)
 ![Fiducial as world 2](examples/c-arm_orbital_rotation/fiducial_world_2.png)
 
+Note that the coordinate axes relative to the phantom object match the (left/posterior/superior) LPS coordiantes of the CT scan exactly and the origin matches the origin established by the DICOM CT series.
+Although this new extrinsic frame may be useful for various multiple-view geometry tasks, it does not yet explicitly convey information regarding orbital rotation.
+
+Executing the following command will calculate the orbital rotation axis, center of rotation and update the extrinsic transformations in `all_pd.h5` accordingly:
 ```
 xreg-proj-est-orbital-rot -u all_pd.h5
 ```
+The `-u` flag indicates that the extrinsics of the projection data file should be updated.
+Omitting the `-u` flag may be useful to orbital information from the program's standard output, but updating the source projection data is not desired.
 
+The updated X-ray scene may viewed with the following command:
 ```
 xreg-draw-xray-scene -i --draw-origin all_pd.h5
 ```
+Note that the phantom surface mesh is no longer included as a separate transformation would be needed to properly align it with the multiple-view geometry.
 
+Views similar to the following should be produced:
 ![Orbital Cal. 1](examples/c-arm_orbital_rotation/orbital_cal_1.png)
 ![Orbital Cal. 2](examples/c-arm_orbital_rotation/orbital_cal_2.png)
+
+The origin (yellow sphere) is now drawn at the center of orbital rotation and the X-axis is properly aligned so that rotation about it maps to the same rotation of the C-arm orbit.
+*This is exactly what we set out to obtain!*
 
 Passing `-d -v` to `xreg-proj-est-orbital-rot` will enable verbose printing and a debug visualization.
 The verbose output will include the estimated amount of orbital rotation between consecutive views, an example from this data is shown below:
