@@ -306,6 +306,7 @@ xreg-proj-make-fiducial-world all_pd.h5 regi_39.h5 regi_40.h5 regi_41.h5 regi_42
 ```
 The wildcard command, `xreg-proj-make-fiducial-world all_pd.h5 regi_*.h5`, will not work properly since the working directory also contains `regi_debug_*.h5` files.
 However, if the debug files are moved to a separate directory the wildcard command will execute properly.
+The full command, without wildcards, is also executed as part of the python example script.
 
 The relative pose information may be verified by visually inspecting the X-ray scene with the following command:
 ```
