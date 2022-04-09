@@ -28,7 +28,7 @@ Since general point-landmark features and image-intensities are used to perform 
 
 ## Running the Example
 ### Acquiring the Data
-Download the sawbones dataset here (link will be published soon).
+Download the sawbones dataset [here](https://doi.org/10.7281/T1/C304HZ).
 The `10_sawbones.zip` file contains a CT scan of several sawbones phantom objects and a collection 2D fluoroscopy images of one phantom.
 Extract the contents:
 ```
