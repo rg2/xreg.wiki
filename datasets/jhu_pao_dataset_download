@@ -1,0 +1,65 @@
+#!/bin/bash
+
+# enabling this will cause the script to terminate on the first error encountered
+set -e
+
+CURL_ARGS="-k -L"
+
+# 01_Readme.pdf
+curl $CURL_ARGS -o 01_Readme.pdf http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/VW7RAP
+
+# 02_fluoroscopy_rotations.tab
+# Download through the website to get the original .xlsx file.
+curl $CURL_ARGS -o 02_fluoroscopy_rotations.tab http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/LCTR1O
+
+# 03_cadaver_17-1882.zip.001, .002, .003
+curl $CURL_ARGS -o 03_cadaver_17-1882.zip.001 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/ASRGBF 
+curl $CURL_ARGS -o 03_cadaver_17-1882.zip.002 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/BHJHCW 
+curl $CURL_ARGS -o 03_cadaver_17-1882.zip.003 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/LLP4UI 
+
+cat 03_cadaver_17-1882.zip.00* > 03_cadaver_17-1882.zip
+
+# 04_cadaver_17-1905.zip 
+curl $CURL_ARGS -o 04_cadaver_17-1905.zip http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/SNMOHX
+
+# 05_cadaver_18-0725.zip.001, .002, .003
+curl $CURL_ARGS -o 05_cadaver_18-0725.zip.001 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/XWJZDU
+curl $CURL_ARGS -o 05_cadaver_18-0725.zip.002 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/LLFMFS
+curl $CURL_ARGS -o 05_cadaver_18-0725.zip.003 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/AY6FXY
+
+cat 05_cadaver_18-0725.zip.00* > 05_cadaver_18-0725.zip
+
+# 06_cadaver_18-1109.zip.001, .002, .003
+curl $CURL_ARGS -o 06_cadaver_18-1109.zip.001 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/YECBNJ
+curl $CURL_ARGS -o 06_cadaver_18-1109.zip.002 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/AEW43M
+curl $CURL_ARGS -o 06_cadaver_18-1109.zip.003 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/RARCF5
+
+cat 06_cadaver_18-1109.zip.00* > 06_cadaver_18-1109.zip
+
+# 07_cadaver_18-2799.zip.001, .002
+curl $CURL_ARGS -o 07_cadaver_18-2799.zip.001 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/FLLZGU
+curl $CURL_ARGS -o 07_cadaver_18-2799.zip.002 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/UICFUL
+
+cat 07_cadaver_18-2799.zip.00* > 07_cadaver_18-2799.zip
+
+# 08_cadaver_18-2800.zip.001
+curl $CURL_ARGS -o 08_cadaver_18-2800.zip.001 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/RXHJLG
+curl $CURL_ARGS -o 08_cadaver_18-2800.zip.002 http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/YL0WBT
+
+cat 08_cadaver_18-2800.zip.00* > 08_cadaver_18-2800.zip
+
+# 09_ftrac_fiducial.zip
+curl $CURL_ARGS -o 09_ftrac_fiducial.zip http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/W9HFQP
+
+# 10_sawbones.zip
+curl $CURL_ARGS -o 10_sawbones.zip http://archive.data.jhu.edu/api/access/datafile/:persistentId/?persistentId=doi:10.7281/T1/C304HZ/P2EGTH 
+
+unzip 03_cadaver_17-1882.zip
+unzip 04_cadaver_17-1905.zip
+unzip 05_cadaver_18-0725.zip
+unzip 06_cadaver_18-1109.zip
+unzip 07_cadaver_18-2799.zip
+unzip 08_cadaver_18-2800.zip
+unzip 09_ftrac_fiducial.zip
+unzip 10_sawbones.zip
+
