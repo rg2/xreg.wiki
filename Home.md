@@ -8,9 +8,10 @@
 # Introduction
 This wiki is intended to help people use the xReg repository, ranging from basic usage of the compiled executables to more advanced topics, such as using xReg as a library in order to provide new capabilities.
 A walkthrough is provided in order to quickly indoctrinate users with common xReg programs and the usage conventions.
+Several other examples of xReg usage on other datasets are listed under the "Other Examples" section of the sidebar.
 See the [FAQ](#frequently-asked-questions-faq) section for pointers to more advanced topics.
 The [file formats](#file-formats) section provides a description of the major file formats used by xReg and can help users convert data to and from xReg compatible formats.
-Additional examples of applications leveraging xReg are listed in the [related publications](#code-and-programs-for-related-publications) section.
+Additional applications leveraging xReg are listed in the [related publications](#code-and-programs-for-related-publications) section.
 
 # Walkthrough
 This section outlines a walkthrough, or tutorial, of the basic functionality of the xReg software and how it may be applied to solve common  computer assisted surgery workflow tasks, ranging from preoperative planning to intraoperative navigation.
